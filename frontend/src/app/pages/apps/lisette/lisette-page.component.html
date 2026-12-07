@@ -1,0 +1,216 @@
+<div class="world-lisette-surface min-h-screen relative">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="max-w-[1240px] mx-auto px-6 sm:px-10 pt-8 pb-6 flex flex-wrap items-center justify-between gap-4">
+    <a routerLink="/apps" class="px-4 py-2 rounded-full bg-white/90 border border-[#14502F]/15 text-xs font-medium text-[#14502F] hover:border-[#1E6B47] no-underline">
+      ← All Apps
+    </a>
+    <div class="flex items-center gap-2.5">
+      <span class="font-bold text-base tracking-tight text-[#14502F]">Lisette Lists</span>
+    </div>
+    <a href="https://lisette.app" target="_blank" rel="noopener noreferrer"
+       class="px-5 py-2.5 rounded-full bg-[#1E6B47] hover:bg-[#14502F] text-white text-xs font-semibold shadow-sm transition-colors no-underline">
+      Visit lisette.app ↗
+    </a>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Act I: Sunlit Product Hero -->
+    <section class="max-w-[1240px] mx-auto px-6 sm:px-10 py-8 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-5 space-y-6">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E6B47] m-0">
+          Shared Family Grocery List · English &amp; French
+        </p>
+        <h1 class="font-editorial text-5xl sm:text-[60px] font-semibold tracking-[-0.03em] leading-[1.02] text-[#14502F] m-0">
+          Your list, in the order you walk the store.
+        </h1>
+        <p class="text-[17px] leading-[1.6] text-[#3F5347] max-w-[44ch] m-0">
+          Add items in English or French — Lisette automatically groups them into 23 supermarket aisles. Because sorting runs directly on your phone, it stays instant even in stores with zero cell reception.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="https://lisette.app" target="_blank" rel="noopener noreferrer"
+             class="px-6 py-3.5 rounded-full bg-[#1E6B47] hover:bg-[#14502F] text-white text-sm font-semibold shadow-[0_12px_26px_-8px_rgba(30,107,71,0.45)] transition-all no-underline">
+            Open lisette.app ↗
+          </a>
+          <span class="px-4 py-3 rounded-full bg-white border border-[#14502F]/12 text-xs font-medium text-[#4F5B53]">
+            Invite-only beta · Zero ads
+          </span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="rounded-[28px] overflow-hidden shadow-[0_30px_68px_-20px_rgba(20,56,36,0.26)] border border-[#14502F]/12 bg-[#EAECE6]">
+          <img src="/images/redesign/lisette-lists-studio.jpg"
+               alt="Lisette Lists grocery app on a titanium iPhone and Apple Watch"
+               width="1160" height="647" fetchpriority="high"
+               class="w-full h-auto block" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Act II: Interactive Bilingual Offline Simulator -->
+    <section class="max-w-[1240px] mx-auto px-6 sm:px-10 py-14 border-t border-[#14502F]/12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-6 space-y-5">
+        <div class="space-y-2">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#D9482F] m-0">Try It Yourself</p>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-[#14502F] m-0">Type anything in English or French.</h2>
+          <p class="text-sm text-[#4F5B53] m-0">Tap a quick item below, type inside the phone, or flip Offline Mode to see how it behaves when signal drops in the store.</p>
+        </div>
+
+        <div class="lisette-paper-card rounded-3xl p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-[0.1em] text-[#14502F]">Instant Aisle Sorting</span>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-[#E4F2E8] text-[#14502F] font-semibold">{{ latencyBadge }}</span>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" (click)="addItem('Lait 2%')" class="px-3.5 py-1.5 rounded-full bg-[#F3F5F1] hover:bg-[#E4F2E8] text-xs font-medium text-[#14502F] cursor-pointer">+ Lait 2%</button>
+            <button type="button" (click)="addItem('Baguette')" class="px-3.5 py-1.5 rounded-full bg-[#F3F5F1] hover:bg-[#FAEED9] text-xs font-medium text-[#14502F] cursor-pointer">+ Baguette</button>
+            <button type="button" (click)="addItem('PQ')" class="px-3.5 py-1.5 rounded-full bg-[#F3F5F1] hover:bg-[#EFE8F7] text-xs font-medium text-[#14502F] cursor-pointer">+ PQ (French slang)</button>
+            <button type="button" (click)="addItem('Coriandre')" class="px-3.5 py-1.5 rounded-full bg-[#F3F5F1] hover:bg-[#E4F2E8] text-xs font-medium text-[#14502F] cursor-pointer">+ Coriandre</button>
+            <button type="button" (click)="addItem('Frozen peas')" class="px-3.5 py-1.5 rounded-full bg-[#F3F5F1] hover:bg-[#E0F2FE] text-xs font-medium text-[#14502F] cursor-pointer">+ Frozen peas</button>
+          </div>
+
+          <div class="rounded-2xl bg-[#F6F8F4] border border-[#14502F]/10 p-4 text-xs leading-relaxed text-[#3F5347]" aria-live="polite">
+            <strong class="text-[#14502F]">Sorted “{{ traceItem }}”</strong> into <strong class="text-[#1C477A]">{{ traceAisle }}</strong> — {{ traceReason }}.
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#EEF1EC]">
+            <button type="button" (click)="toggleOffline()" [attr.aria-pressed]="offline"
+                    class="px-4 py-2.5 rounded-xl border border-[#14502F]/15 bg-[#FAFBF9] text-left text-xs flex items-center justify-between gap-2 cursor-pointer">
+              <span class="font-medium text-[#14502F]">Test No Cell Signal</span>
+              <span class="font-semibold" [style.color]="offline ? '#D9482F' : '#1E6B47'">{{ offline ? 'Offline' : 'Online' }}</span>
+            </button>
+            <button type="button" (click)="simulatePartnerTick()"
+                    class="px-4 py-2.5 rounded-xl border border-[#14502F]/15 bg-[#FAFBF9] hover:border-[#1E6B47] text-left text-xs flex items-center justify-between gap-2 cursor-pointer">
+              <span class="font-medium text-[#14502F]">Partner Shops Live</span>
+              <span class="font-semibold text-[#1E6B47]">Alex +</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 flex justify-center">
+        <div class="titanium-iphone w-full max-w-[390px]">
+          <div class="titanium-iphone-inner">
+            <div class="px-6 pt-3 pb-2 flex items-center justify-between text-xs font-semibold text-[#16201A]">
+              <span class="tabular">9:41</span>
+              <div class="w-24 h-6 rounded-full bg-[#090B0A]" aria-hidden="true"></div>
+              <span class="text-[11px] font-semibold" [style.color]="offline ? '#D9482F' : '#1E6B47'">{{ offline ? 'No Service' : '5G' }}</span>
+            </div>
+            <div *ngIf="offline" class="mx-4 mb-2 px-3 py-1.5 rounded-xl bg-[#FAE7E2] text-[#962F1D] text-xs font-semibold flex items-center justify-between">
+              <span>No Service · Still sorting locally</span>
+              <span>Offline</span>
+            </div>
+            <div class="px-5 pt-2 pb-3 flex items-center justify-between border-b border-[#EEF1EC]">
+              <div>
+                <div class="font-bold text-lg tracking-tight text-[#14502F]">Weekly groceries</div>
+                <div class="text-xs text-[#4F5B53]">{{ remainingCount }} left · {{ groupedAisles.length }} aisles</div>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E4F2E8] text-[#14502F] text-xs font-semibold">
+                <span class="w-2 h-2 rounded-full bg-[#1E6B47] live-pip" aria-hidden="true"></span>
+                {{ partnerPresence }}
+              </span>
+            </div>
+            <form (submit)="submitForm($event)" class="px-4 py-3 border-b border-[#EEF1EC] flex gap-2 bg-white">
+              <label for="lisette-item-input" class="visually-hidden">Add grocery item in English or French</label>
+              <input id="lisette-item-input" type="text" [(ngModel)]="newItemText" name="newItemText"
+                     placeholder="Add in EN or FR (e.g. crème 35%)..."
+                     class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#F3F5F1] text-xs text-[#16201A] placeholder-[#6B7A70] focus:outline-none focus:ring-2 focus:ring-[#1E6B47]/40" />
+              <button type="submit" class="px-3.5 py-2 rounded-xl bg-[#1E6B47] text-white text-xs font-semibold cursor-pointer">Add</button>
+            </form>
+            <div class="p-4 space-y-3 max-h-[410px] overflow-y-auto bg-[#FAFBF9]">
+              <div *ngFor="let grp of groupedAisles" class="rounded-2xl overflow-hidden border border-[#14502F]/10 bg-white">
+                <div class="px-3.5 py-1.5 flex items-center justify-between text-xs font-bold"
+                     [style.background]="grp.meta.bg" [style.color]="grp.meta.ink">
+                  <span>{{ grp.name | uppercase }}</span>
+                  <span class="font-instrument">{{ grp.items.length }}</span>
+                </div>
+                <div class="p-1.5 divide-y divide-[#F3F5F1]">
+                  <div *ngFor="let it of grp.items" class="flex items-center justify-between gap-2 px-2 py-2">
+                    <button type="button" (click)="toggleCheck(it)" [attr.aria-pressed]="it.done"
+                            class="flex items-center gap-2.5 text-left text-xs cursor-pointer"
+                            [ngClass]="it.done ? 'line-through opacity-50' : 'font-medium text-[#16201A]'">
+                      <span class="w-4 h-4 rounded-full border flex items-center justify-center text-[11px] shrink-0"
+                            [ngClass]="it.done ? 'bg-[#1E6B47] border-[#1E6B47] text-white' : 'border-[#B9C3BB]'">
+                        {{ it.done ? '✓' : '' }}
+                      </span>
+                      <span>{{ it.name }}</span>
+                    </button>
+                    <button *ngIf="it.askWhere" type="button" (click)="assignToDairy(it)"
+                            class="px-2.5 py-0.5 rounded-full bg-[#FAE7E2] text-[#962F1D] hover:bg-[#D9482F] hover:text-white text-xs font-semibold cursor-pointer shrink-0">
+                      Where? → Dairy
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div *ngIf="learnedToast" class="mx-4 mb-4 px-3.5 py-2.5 rounded-xl bg-[#14502F] text-white text-xs font-medium" aria-live="polite">
+              ✓ {{ learnedToast }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Act III: Shared Fixture Parity & Platforms -->
+    <section class="max-w-[1240px] mx-auto px-6 sm:px-10 py-14 pb-24 border-t border-[#14502F]/12 space-y-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="border-l-2 border-[#D9482F] pl-5 space-y-1.5">
+          <h3 class="text-lg font-bold text-[#14502F] m-0">Zero ads or sponsored aisles</h3>
+          <p class="text-[15px] text-[#3F5347] leading-relaxed m-0">Your staples never get reshuffled for paid brands. Built for a busy Tuesday at 6 PM.</p>
+        </div>
+        <div class="border-l border-[#14502F]/20 pl-5 space-y-1.5">
+          <h3 class="text-lg font-bold text-[#14502F] m-0">Private &amp; instant offline</h3>
+          <p class="text-[15px] text-[#3F5347] leading-relaxed m-0">Sorting happens right on your device so your list stays fast in store basements and never leaks data.</p>
+        </div>
+        <div class="border-l border-[#14502F]/20 pl-5 space-y-1.5">
+          <h3 class="text-lg font-bold text-[#14502F] m-0">Same sorting on every device</h3>
+          <p class="text-[15px] text-[#3F5347] leading-relaxed m-0">Web, iPhone, Apple Watch, and Android share one verified test suite so families always see identical aisles.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-7 lisette-paper-card rounded-3xl p-6 sm:p-8 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-[0.12em] text-[#D9482F]">Under the Hood</div>
+              <h3 class="text-xl font-bold text-[#14502F] mt-0.5 m-0">Identical sorting across 4 codebases</h3>
+            </div>
+            <div class="flex flex-wrap gap-1.5" role="group" aria-label="Select shared sorting fixture">
+              <button *ngFor="let fx of fixtures" type="button" (click)="selectFixture(fx)"
+                      [attr.aria-pressed]="selectedFixture.key === fx.key"
+                      class="px-2.5 py-1 rounded-full text-xs font-instrument cursor-pointer transition-colors"
+                      [ngClass]="selectedFixture.key === fx.key ? 'bg-[#1E6B47] text-white font-semibold' : 'bg-[#F3F5F1] text-[#14502F]'">
+                {{ fx.label }}
+              </button>
+            </div>
+          </div>
+          <pre class="p-4 rounded-2xl bg-[#14502F] text-[#D1FAE5] font-instrument text-xs overflow-x-auto m-0">{{ selectedFixtureJson }}</pre>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div class="px-3 py-2 rounded-xl bg-[#E4F2E8] text-[#14502F] font-semibold">✓ Python ML</div>
+            <div class="px-3 py-2 rounded-xl bg-[#E4F2E8] text-[#14502F] font-semibold">✓ TypeScript Web</div>
+            <div class="px-3 py-2 rounded-xl bg-[#E4F2E8] text-[#14502F] font-semibold">✓ Swift (Apple)</div>
+            <div class="px-3 py-2 rounded-xl bg-[#E4F2E8] text-[#14502F] font-semibold">✓ Kotlin (Android)</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 lisette-paper-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="text-xs font-semibold uppercase tracking-[0.12em] text-[#1E6B47]">Platforms</div>
+            <dl class="divide-y divide-[#EEF1EC] text-sm m-0">
+              <div class="py-3 flex items-center justify-between"><dt class="font-semibold text-[#14502F]">Web &amp; Mobile PWA</dt><dd class="px-2.5 py-0.5 rounded-full bg-[#1E6B47] text-white text-xs font-semibold m-0">Live Now</dd></div>
+              <div class="py-3 flex items-center justify-between"><dt class="text-[#3F5347]">iPhone, iPad &amp; Mac</dt><dd class="text-xs text-[#4F5B53] m-0">TestFlight</dd></div>
+              <div class="py-3 flex items-center justify-between"><dt class="text-[#3F5347]">Apple Watch</dt><dd class="text-xs text-[#4F5B53] m-0">TestFlight</dd></div>
+              <div class="py-3 flex items-center justify-between"><dt class="text-[#3F5347]">Android &amp; Wear OS</dt><dd class="text-xs text-[#4F5B53] m-0">Internal Track</dd></div>
+            </dl>
+          </div>
+          <a href="https://lisette.app" target="_blank" rel="noopener noreferrer"
+             class="w-full py-3.5 rounded-full bg-[#1E6B47] hover:bg-[#14502F] text-white text-sm font-semibold text-center transition-colors no-underline">
+            Open lisette.app ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

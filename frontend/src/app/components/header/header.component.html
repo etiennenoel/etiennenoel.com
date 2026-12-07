@@ -1,16 +1,38 @@
-<div class="py-8 flex justify-between items-center relative z-20">
-  <a routerLink="/"
-     class="font-bold text-xl tracking-tight flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity" [style.color]="'var(--text-primary)'">
-    <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
-    Etienne Noël
-  </a>
-  <div class="flex gap-4 items-center">
-    <a href="https://github.com/etiennenoel" target="_blank" rel="noreferrer"
-       class="transition-colors" [style.color]="'var(--text-muted)'" onMouseOver="this.style.color='var(--text-primary)'" onMouseOut="this.style.color='var(--text-muted)'"><i class="bi bi-github text-xl"></i></a>
-    <a href="https://twitter.com/etiennenoel" target="_blank" rel="noreferrer"
-       class="transition-colors" [style.color]="'var(--text-muted)'" onMouseOver="this.style.color='var(--text-primary)'" onMouseOut="this.style.color='var(--text-muted)'"><i class="bi bi-twitter-x text-xl"></i></a>
-    <a href="https://linkedin.com/in/etiennenoel" target="_blank" rel="noreferrer"
-       class="transition-colors" [style.color]="'var(--text-muted)'" onMouseOver="this.style.color='var(--text-primary)'" onMouseOut="this.style.color='var(--text-muted)'"><i class="bi bi-linkedin text-xl"></i></a>
-    <app-theme-toggle></app-theme-toggle>
+<header class="sticky top-0 z-30 backdrop-blur-xl transition-colors"
+        style="background:var(--s-glass);border-bottom:1px solid var(--s-hairline)">
+  <div class="max-w-[1160px] mx-auto px-6 sm:px-10 h-16 flex items-center justify-between gap-4">
+    <a routerLink="/"
+       class="inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight no-underline"
+       style="color:var(--s-ink)">
+      <span class="w-2 h-2 rounded-full" style="background:var(--s-accent)" aria-hidden="true"></span>
+      <span>Etienne Noël</span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden sm:flex items-center gap-7 text-sm">
+      <a routerLink="/" routerLinkActive="font-semibold" [routerLinkActiveOptions]="{ exact: true }"
+         class="no-underline transition-colors" style="color:var(--s-body)">Home</a>
+      <a routerLink="/career" routerLinkActive="font-semibold"
+         class="no-underline transition-colors" style="color:var(--s-body)">Career</a>
+      <a routerLink="/apps" routerLinkActive="font-semibold"
+         class="no-underline transition-colors" style="color:var(--s-body)">Apps</a>
+      <a routerLink="/articles" routerLinkActive="font-semibold"
+         class="no-underline transition-colors" style="color:var(--s-body)">Articles</a>
+    </nav>
+
+    <div class="flex items-center gap-3 text-xs">
+      <a href="https://github.com/etiennenoel" target="_blank" rel="noopener noreferrer"
+         aria-label="GitHub profile"
+         class="hidden md:inline-flex items-center justify-center w-8 h-8 rounded-full no-underline transition-colors"
+         style="color:var(--s-body)">
+        <i class="bi bi-github text-base" aria-hidden="true"></i>
+      </a>
+      <a href="https://www.linkedin.com/in/enoel19/" target="_blank" rel="noopener noreferrer"
+         aria-label="LinkedIn profile"
+         class="hidden md:inline-flex items-center justify-center w-8 h-8 rounded-full no-underline transition-colors"
+         style="color:var(--s-body)">
+        <i class="bi bi-linkedin text-base" aria-hidden="true"></i>
+      </a>
+      <app-theme-toggle></app-theme-toggle>
+    </div>
   </div>
-</div>
+</header>

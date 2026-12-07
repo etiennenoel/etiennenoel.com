@@ -1,0 +1,12 @@
+.filter-pill {
+  background: transparent;
+  color: var(--s-body);
+  border: 1px solid var(--s-hairline);
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.filter-pill.filter-active {
+  background: var(--s-btn-primary-bg);
+  color: var(--s-btn-primary-fg);
+  border-color: transparent;
+}

@@ -1,0 +1,12 @@
+.dock-pill {
+  color: var(--s-body);
+}
+
+.dock-pill:hover {
+  color: var(--s-ink);
+}
+
+.dock-pill.dock-active {
+  background: var(--s-btn-primary-bg);
+  color: var(--s-btn-primary-fg);
+}

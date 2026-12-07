@@ -1,0 +1,137 @@
+<div class="max-w-[1160px] mx-auto px-6 sm:px-10 pt-14 sm:pt-20 pb-36 space-y-12">
+  <section class="flex flex-wrap items-end justify-between gap-6">
+    <div class="max-w-2xl space-y-3">
+      <p class="text-xs font-semibold uppercase tracking-[0.14em] m-0" style="color:var(--s-accent)">Apps &amp; Open Source</p>
+      <h1 class="text-4xl sm:text-6xl font-semibold tracking-[-0.04em] leading-[1.02] m-0" style="color:var(--s-ink)">
+        Things I build in evenings &amp; weekends.
+      </h1>
+      <p class="text-[17px] leading-[1.6] m-0" style="color:var(--s-body)">
+        Each flagship app has its own dedicated interactive showcase — built to reflect the look, feel, and real mechanics of the product.
+      </p>
+    </div>
+
+    <div class="inline-flex flex-wrap items-center gap-1.5 text-xs" role="group" aria-label="Filter projects">
+      <button type="button" (click)="setFilter('all')" [attr.aria-pressed]="activeFilter === 'all'"
+              class="filter-pill px-4 py-2 rounded-full font-medium cursor-pointer"
+              [class.filter-active]="activeFilter === 'all'">All</button>
+      <button type="button" (click)="setFilter('public')" [attr.aria-pressed]="activeFilter === 'public'"
+              class="filter-pill px-4 py-2 rounded-full font-medium cursor-pointer"
+              [class.filter-active]="activeFilter === 'public'">Public Apps</button>
+      <button type="button" (click)="setFilter('private')" [attr.aria-pressed]="activeFilter === 'private'"
+              class="filter-pill px-4 py-2 rounded-full font-medium cursor-pointer"
+              [class.filter-active]="activeFilter === 'private'">Private OS</button>
+      <button type="button" (click)="setFilter('oss')" [attr.aria-pressed]="activeFilter === 'oss'"
+              class="filter-pill px-4 py-2 rounded-full font-medium cursor-pointer"
+              [class.filter-active]="activeFilter === 'oss'">Open Source</button>
+    </div>
+  </section>
+
+  <!-- Flagship App Split Cards -->
+  <section class="space-y-8">
+    <ng-container *ngFor="let app of apps; let i = index">
+      <article *ngIf="isGroupVisible(app.group)" class="group surface-card grid grid-cols-1 lg:grid-cols-12">
+        <!-- Text Column -->
+        <div class="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-between gap-8"
+             [class.lg:order-2]="i % 2 === 1">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium">
+              <span [style.color]="app.statusTone === 'emerald' ? 'var(--s-emerald)' : 'var(--s-amber)'">{{ app.statusLabel }}</span>
+              <span style="color:var(--s-meta)">{{ app.categoryLabel }}</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] m-0" style="color:var(--s-ink)">{{ app.name }}</h2>
+            <p class="text-[15.5px] leading-relaxed m-0" style="color:var(--s-body)">{{ app.fullDescription }}</p>
+            <dl class="grid grid-cols-2 gap-4 pt-4 text-xs m-0" style="border-top:1px solid var(--s-hairline)">
+              <div>
+                <dt style="color:var(--s-meta)">{{ app.metaLeftLabel }}</dt>
+                <dd class="font-medium mt-0.5 m-0" style="color:var(--s-ink)">{{ app.metaLeftValue }}</dd>
+              </div>
+              <div>
+                <dt style="color:var(--s-meta)">{{ app.metaRightLabel }}</dt>
+                <dd class="font-medium mt-0.5 m-0" style="color:var(--s-ink)">{{ app.metaRightValue }}</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a [routerLink]="app.route" class="btn-primary px-5 py-2.5 rounded-full text-xs font-semibold no-underline">
+              Explore Full Showcase →
+            </a>
+            <a *ngIf="app.externalUrl" [href]="app.externalUrl" target="_blank" rel="noopener noreferrer"
+               class="btn-secondary px-4 py-2.5 rounded-full text-xs font-medium no-underline">
+              {{ app.externalLabel }}
+            </a>
+          </div>
+        </div>
+
+        <!-- Media Column -->
+        <div class="lg:col-span-7 relative min-h-[300px] lg:min-h-[420px] overflow-hidden border-t lg:border-t-0"
+             [class.lg:order-1]="i % 2 === 1"
+             [class.lg:border-r]="i % 2 === 1"
+             [class.lg:border-l]="i % 2 === 0"
+             [style.background]="app.id === 'cartoweather' ? '#000000' : (app.imageSurfaceBg || 'var(--s-media-bg)')"
+             style="border-color:var(--s-hairline)">
+          <a [routerLink]="app.route" class="block w-full h-full" [attr.aria-label]="'Open ' + app.name + ' showcase'">
+            <img *ngIf="app.id !== 'cartoweather' || cwView === 'photo'"
+                 [src]="app.imageSrc"
+                 [alt]="app.imageAlt"
+                 [attr.width]="app.imageWidth"
+                 [attr.height]="app.imageHeight"
+                 [attr.loading]="i === 0 ? null : 'lazy'"
+                 [attr.fetchpriority]="i === 0 ? 'high' : null"
+                 class="art-media w-full h-full object-cover"
+                 [class.object-top]="app.imageObjectTop" />
+            <canvas *ngIf="app.id === 'cartoweather'"
+                    #cwLiveCanvas
+                    [class.hidden]="cwView !== 'live'"
+                    class="absolute inset-0 w-full h-full block"
+                    aria-label="Live preview of CartoWeather Atlas OLED map"></canvas>
+          </a>
+
+          <!-- Studio / Live Map toggle for CartoWeather -->
+          <div *ngIf="app.id === 'cartoweather'"
+               class="absolute top-4 right-4 z-10 inline-flex items-center gap-1 p-1 rounded-full bg-black/75 backdrop-blur-xl border border-white/15 text-xs">
+            <button type="button" (click)="setCwView('photo')"
+                    class="px-3 py-1 rounded-full cursor-pointer transition-colors"
+                    [ngClass]="cwView === 'photo' ? 'bg-white text-[#07090F] font-semibold' : 'text-[#B0C0D8] hover:text-white'">
+              Studio
+            </button>
+            <button type="button" (click)="setCwView('live')"
+                    class="px-3 py-1 rounded-full cursor-pointer transition-colors"
+                    [ngClass]="cwView === 'live' ? 'bg-[#5AB4FF] text-[#050A14] font-semibold' : 'text-[#B0C0D8] hover:text-white'">
+              Live Map
+            </button>
+          </div>
+        </div>
+      </article>
+    </ng-container>
+  </section>
+
+  <!-- Open Source -->
+  <section *ngIf="isGroupVisible('oss')" class="space-y-5 pt-4">
+    <p class="text-xs font-semibold uppercase tracking-[0.14em] m-0" style="color:var(--s-accent)">Open Source Libraries</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <a href="https://pristine.etiennenoel.com" target="_blank" rel="noopener noreferrer"
+         class="surface-card p-7 space-y-3 no-underline group">
+        <div class="flex items-center justify-between text-xs font-medium">
+          <span style="color:var(--s-accent)">Creator · Open Source</span>
+          <span style="color:var(--s-meta)">TypeScript · NodeJS</span>
+        </div>
+        <h3 class="text-2xl font-semibold tracking-[-0.025em] m-0 group-hover:underline" style="color:var(--s-ink)">Pristine-TS ↗</h3>
+        <p class="text-sm leading-relaxed m-0" style="color:var(--s-body)">
+          An opinionated, modular TypeScript backend framework focused on clean architecture, strong contracts, and zero framework lock-in.
+        </p>
+      </a>
+
+      <a href="https://github.com/microsoft/tsyringe" target="_blank" rel="noopener noreferrer"
+         class="surface-card p-7 space-y-3 no-underline group">
+        <div class="flex items-center justify-between text-xs font-medium">
+          <span style="color:var(--s-emerald)">Maintainer · 4M+ Downloads/mo</span>
+          <span style="color:var(--s-meta)">TypeScript · DI</span>
+        </div>
+        <h3 class="text-2xl font-semibold tracking-[-0.025em] m-0 group-hover:underline" style="color:var(--s-ink)">Microsoft TSyringe ↗</h3>
+        <p class="text-sm leading-relaxed m-0" style="color:var(--s-body)">
+          Lightweight decorator-based dependency injection container for TypeScript and JavaScript applications.
+        </p>
+      </a>
+    </div>
+  </section>
+</div>

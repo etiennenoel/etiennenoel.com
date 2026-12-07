@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { RouterTestingModule } from '@angular/router/testing';
 import { FloatingNavComponent } from './floating-nav.component';
 
 describe('FloatingNavComponent', () => {
@@ -8,9 +8,9 @@ describe('FloatingNavComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FloatingNavComponent]
-    })
-    .compileComponents();
+      imports: [RouterTestingModule],
+      declarations: [FloatingNavComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(FloatingNavComponent);
     component = fixture.componentInstance;

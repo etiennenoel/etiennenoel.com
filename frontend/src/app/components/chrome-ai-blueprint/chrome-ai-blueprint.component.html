@@ -1,0 +1,59 @@
+<div class="arch-blueprint p-6 sm:p-8 flex flex-col justify-between gap-5 h-full">
+  <div class="flex items-center justify-between gap-2 text-xs">
+    <span class="font-semibold uppercase tracking-[0.12em]" style="color:var(--s-accent)">Chrome AI Platform Stack</span>
+    <span class="font-instrument" style="color:var(--s-meta)">Click any layer</span>
+  </div>
+
+  <div class="space-y-2.5">
+    <div class="text-[11px] font-medium uppercase tracking-[0.1em]" style="color:var(--s-meta)">Browser &amp; Developer Surfaces</div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+      <button type="button" (click)="selectLayer('features')"
+              [attr.data-active]="selectedId === 'features'"
+              [attr.aria-pressed]="selectedId === 'features'"
+              class="arch-node rounded-xl p-3.5 text-left cursor-pointer">
+        <div class="text-xs font-semibold">Hybrid Chrome Features</div>
+        <div class="text-[11.5px] mt-0.5" style="color:var(--s-meta)">On-device &amp; server UX</div>
+      </button>
+      <button type="button" (click)="selectLayer('apis')"
+              [attr.data-active]="selectedId === 'apis'"
+              [attr.aria-pressed]="selectedId === 'apis'"
+              class="arch-node rounded-xl p-3.5 text-left cursor-pointer">
+        <div class="text-xs font-semibold">Built-In AI Web APIs</div>
+        <div class="text-[11.5px] mt-0.5" style="color:var(--s-meta)">Prompt · Summarizer · Writer · Translator · Semantic Embedder · Web Speech</div>
+      </button>
+    </div>
+
+    <div class="text-[11px] font-medium uppercase tracking-[0.1em] pt-1" style="color:var(--s-meta)">Inference Architectures</div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+      <button type="button" (click)="selectLayer('ondevice')"
+              [attr.data-active]="selectedId === 'ondevice'"
+              [attr.aria-pressed]="selectedId === 'ondevice'"
+              class="arch-node rounded-xl p-3.5 text-left cursor-pointer">
+        <div class="text-xs font-semibold">On-Device · Gemini Nano &amp; WebNN</div>
+        <div class="text-[11.5px] mt-0.5" style="color:var(--s-meta)">Client GPU, NPU &amp; CPU</div>
+      </button>
+      <button type="button" (click)="selectLayer('server')"
+              [attr.data-active]="selectedId === 'server'"
+              [attr.aria-pressed]="selectedId === 'server'"
+              class="arch-node rounded-xl p-3.5 text-left cursor-pointer">
+        <div class="text-xs font-semibold">Server-Side &amp; Private Inference</div>
+        <div class="text-[11.5px] mt-0.5" style="color:var(--s-meta)">Cloud scale &amp; privacy protocols</div>
+      </button>
+    </div>
+
+    <div class="text-[11px] font-medium uppercase tracking-[0.1em] pt-1" style="color:var(--s-meta)">Distribution &amp; Lifecycle</div>
+    <button type="button" (click)="selectLayer('delivery')"
+            [attr.data-active]="selectedId === 'delivery'"
+            [attr.aria-pressed]="selectedId === 'delivery'"
+            class="arch-node w-full rounded-xl p-3.5 text-left cursor-pointer">
+      <div class="text-xs font-semibold">Model Delivery &amp; Quality Pipelines</div>
+      <div class="text-[11.5px] mt-0.5" style="color:var(--s-meta)">Global rollout · Data · Human Evals · Automated LoRAs &amp; Prompt Tuning</div>
+    </button>
+  </div>
+
+  <div class="rounded-xl p-4 space-y-1 text-xs"
+       style="background:var(--s-card);border:1px solid var(--s-hairline)">
+    <div class="font-semibold" style="color:var(--s-ink)">{{ activeLayer.title }}</div>
+    <p class="leading-relaxed m-0" style="color:var(--s-body)">{{ activeLayer.description }}</p>
+  </div>
+</div>
