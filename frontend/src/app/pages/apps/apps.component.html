@@ -38,7 +38,16 @@
               <span [style.color]="app.statusTone === 'emerald' ? 'var(--s-emerald)' : 'var(--s-amber)'">{{ app.statusLabel }}</span>
               <span style="color:var(--s-meta)">{{ app.categoryLabel }}</span>
             </div>
-            <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] m-0" style="color:var(--s-ink)">{{ app.name }}</h2>
+            <div class="flex items-center gap-3">
+              <app-cartoweather-pin *ngIf="app.id === 'cartoweather'" [size]="32"></app-cartoweather-pin>
+              <app-lisette-mark *ngIf="app.id === 'lisette'" [size]="32"></app-lisette-mark>
+              <img *ngIf="app.id === 'webai'" src="/images/redesign/webai-logo.webp" alt="" width="32" height="32" class="w-8 h-8 rounded-lg shrink-0 block" />
+              <span *ngIf="app.id === 'noel'"
+                    class="w-8 h-8 rounded-lg shrink-0 inline-flex items-center justify-center text-xs font-bold font-instrument"
+                    style="background:#151820;color:#e59a3d;border:1px solid rgba(229,154,61,0.45)"
+                    aria-hidden="true">⌘N</span>
+              <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] m-0" style="color:var(--s-ink)">{{ app.name }}</h2>
+            </div>
             <p class="text-[15.5px] leading-relaxed m-0" style="color:var(--s-body)">{{ app.fullDescription }}</p>
             <dl class="grid grid-cols-2 gap-4 pt-4 text-xs m-0" style="border-top:1px solid var(--s-hairline)">
               <div>
@@ -105,19 +114,34 @@
     </ng-container>
   </section>
 
-  <!-- Open Source -->
+  <!-- Open Source & Developer Labs -->
   <section *ngIf="isGroupVisible('oss')" class="space-y-5 pt-4">
-    <p class="text-xs font-semibold uppercase tracking-[0.14em] m-0" style="color:var(--s-accent)">Open Source Libraries</p>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <a href="https://pristine.etiennenoel.com" target="_blank" rel="noopener noreferrer"
+    <p class="text-xs font-semibold uppercase tracking-[0.14em] m-0" style="color:var(--s-accent)">Open Source &amp; Developer Labs</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <a href="https://ai.etiennenoel.com" target="_blank" rel="noopener noreferrer"
+         class="surface-card p-7 space-y-3 no-underline group">
+        <div class="flex items-center justify-between text-xs font-medium">
+          <span style="color:var(--s-emerald)">Live Reference Lab</span>
+          <span style="color:var(--s-meta)">Built-In AI</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <app-chrome-mark [size]="20"></app-chrome-mark>
+          <h3 class="text-xl font-semibold tracking-[-0.025em] m-0 group-hover:underline" style="color:var(--s-ink)">Built-In AI Playground ↗</h3>
+        </div>
+        <p class="text-sm leading-relaxed m-0" style="color:var(--s-body)">
+          Live code-backed demos for Chrome’s on-device Built-In AI APIs directly in the browser.
+        </p>
+      </a>
+
+      <a href="https://github.com/magieno/pristine-ts" target="_blank" rel="noopener noreferrer"
          class="surface-card p-7 space-y-3 no-underline group">
         <div class="flex items-center justify-between text-xs font-medium">
           <span style="color:var(--s-accent)">Creator · Open Source</span>
           <span style="color:var(--s-meta)">TypeScript · NodeJS</span>
         </div>
-        <h3 class="text-2xl font-semibold tracking-[-0.025em] m-0 group-hover:underline" style="color:var(--s-ink)">Pristine-TS ↗</h3>
+        <h3 class="text-xl font-semibold tracking-[-0.025em] m-0 group-hover:underline" style="color:var(--s-ink)">Pristine-TS ↗</h3>
         <p class="text-sm leading-relaxed m-0" style="color:var(--s-body)">
-          An opinionated, modular TypeScript backend framework focused on clean architecture, strong contracts, and zero framework lock-in.
+          An opinionated, modular TypeScript backend framework focused on clean architecture, strong contracts, and zero lock-in.
         </p>
       </a>
 
@@ -127,7 +151,10 @@
           <span style="color:var(--s-emerald)">Maintainer · 4M+ Downloads/mo</span>
           <span style="color:var(--s-meta)">TypeScript · DI</span>
         </div>
-        <h3 class="text-2xl font-semibold tracking-[-0.025em] m-0 group-hover:underline" style="color:var(--s-ink)">Microsoft TSyringe ↗</h3>
+        <div class="flex items-center gap-2.5">
+          <app-microsoft-mark [size]="18"></app-microsoft-mark>
+          <h3 class="text-xl font-semibold tracking-[-0.025em] m-0 group-hover:underline" style="color:var(--s-ink)">Microsoft TSyringe ↗</h3>
+        </div>
         <p class="text-sm leading-relaxed m-0" style="color:var(--s-body)">
           Lightweight decorator-based dependency injection container for TypeScript and JavaScript applications.
         </p>

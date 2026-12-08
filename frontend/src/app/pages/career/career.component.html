@@ -25,8 +25,9 @@
           </div>
 
           <div class="space-y-2">
-            <div class="inline-flex items-center gap-2.5 text-base font-semibold" style="color:var(--s-ink)">
+            <div class="inline-flex items-center gap-2 text-base font-semibold" style="color:var(--s-ink)">
               <app-google-mark [size]="22"></app-google-mark>
+              <app-chrome-mark [size]="22"></app-chrome-mark>
               <span>{{ role.company }}</span>
             </div>
             <h2 class="text-3xl font-semibold tracking-[-0.03em] m-0" style="color:var(--s-ink)">{{ role.title }}</h2>
@@ -58,11 +59,17 @@
               <span>{{ role.period }}</span>
             </div>
             <div class="inline-flex items-center gap-2.5" style="color:var(--s-ink)">
-              <app-google-mark *ngIf="role.companyMark === 'google'" [size]="22"></app-google-mark>
-              <span *ngIf="role.companyMark === 'google'" class="text-xl font-semibold tracking-tight">Google</span>
-              <span *ngIf="role.companyMark === 'appdirect'" class="text-2xl font-semibold tracking-[-0.03em]">AppDirect</span>
-              <span *ngIf="role.companyMark === 'boostmi'" class="text-2xl font-bold lowercase tracking-[-0.035em]">boostmi</span>
-              <span *ngIf="role.companyMark === 'eaton'" class="text-lg font-extrabold uppercase tracking-[0.08em]">EATON · CYME</span>
+              <ng-container *ngIf="role.companyMark === 'google'">
+                <app-google-mark [size]="22"></app-google-mark>
+                <app-chrome-mark [size]="20"></app-chrome-mark>
+                <span class="text-xl font-semibold tracking-tight">Google</span>
+              </ng-container>
+              <app-appdirect-logo *ngIf="role.companyMark === 'appdirect'" [height]="24"></app-appdirect-logo>
+              <app-boostmi-logo *ngIf="role.companyMark === 'boostmi'" [height]="24"></app-boostmi-logo>
+              <span *ngIf="role.companyMark === 'eaton'" class="inline-flex items-center gap-2.5" style="color:var(--s-eaton)">
+                <app-eaton-logo [height]="21"></app-eaton-logo>
+                <span class="text-xs font-semibold tracking-[0.1em]" style="color:var(--s-meta)">CYME</span>
+              </span>
             </div>
             <h2 class="text-2xl font-semibold tracking-[-0.025em] m-0" style="color:var(--s-ink)">{{ role.title }}</h2>
           </div>
