@@ -1,127 +1,224 @@
-<section class="flex flex-col justify-center relative z-10 animate-fade-in">
-
-  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-400 text-xs font-mono mb-6 w-fit animate-fade-in-up">
-    <span class="relative flex h-2 w-2">
-      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-      <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
-    </span>
-    System Online: Web AI Platform
-  </div>
-
-  <h1 class="text-6xl md:text-8xl font-bold tracking-tighter mb-6 leading-[1.1]" [style.color]="'var(--text-primary)'">
-    {{ typedText }}<span class="animate-pulse text-blue-500">_</span>
-  </h1>
-
-  <p class="text-xl max-w-2xl leading-relaxed mb-10" [style.color]="'var(--text-muted)'">
-    I'm <span class="font-semibold" [style.color]="'var(--text-primary)'">Etienne Noël</span>, AI Engineering Manager working on <span class="text-blue-400">Google Chrome</span>.
-    I engineer the infrastructure that lets Web Developers build and ship AI features for free.
-  </p>
-
-  <div class="flex flex-wrap gap-4">
-    <button
-      (click)="onScrollToExperience()"
-      class="group relative px-8 py-4 font-bold rounded-lg overflow-hidden transition-all hover:scale-105"
-      [style.background-color]="'var(--text-primary)'" [style.color]="'var(--bg-main)'"
-    >
-      <div class="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-      <span class="relative flex items-center gap-2">
-        View Experience <i class="bi bi-arrow-right"></i>
-      </span>
-    </button>
-    <button
-      (click)="onScrollToEducation()"
-      class="px-8 py-4 rounded-lg border font-medium transition-all flex items-center gap-2"
-      [style.border-color]="'var(--border-glass)'" [style.color]="'var(--text-primary)'" onMouseOver="this.style.backgroundColor='var(--bg-glass-hover)'" onMouseOut="this.style.backgroundColor='transparent'"
-    >
-      <i class="bi bi-mortarboard"></i> Education
-    </button>
-  </div>
-
-  <h3 class="mt-20 mb-4 text-2xl font-bold group-hover:text-blue-400 transition-colors">Featured Projects:</h3>
-  <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-    <a *ngFor="let project of featuredProjects" [href]="project.url" target="_blank" class="p-4 rounded-xl border backdrop-blur-sm transition-colors group" [style.border-color]="'var(--border-glass)'" [style.background-color]="'var(--bg-card)'" onMouseOver="this.style.borderColor='var(--border-glass-hover)'" onMouseOut="this.style.borderColor='var(--border-glass)'">
-      <div class="text-blue-400 mb-2 group-hover:scale-110 transition-transform"><i [class]="project.iconClass"></i></div>
-      <div class="font-semibold text-sm" [style.color]="'var(--text-primary)'">{{ project.name }}</div>
-      <div class="text-xs" [style.color]="'var(--text-muted)'">{{ project.description }}</div>
-    </a>
-    <a (click)="onNavigateToProjects()" class="p-4 rounded-xl border backdrop-blur-sm transition-colors group flex flex-col items-center justify-center cursor-pointer" [style.border-color]="'var(--border-glass)'" [style.background-color]="'var(--bg-card)'" onMouseOver="this.style.borderColor='var(--border-glass-hover)'" onMouseOut="this.style.borderColor='var(--border-glass)'">
-      <div class="text-blue-400 mb-2 group-hover:scale-110 transition-transform"><i class="bi bi-arrow-right-circle"></i></div>
-      <div class="font-semibold text-sm" [style.color]="'var(--text-primary)'">See More</div>
-    </a>
-  </div>
-</section>
-
-<div id="experience" class="space-y-12 animate-fade-in pt-24 pb-20" [style.border-color]="'var(--border-glass)'">
-  <div class="flex items-end justify-between border-b pb-6" [style.border-color]="'var(--border-glass)'">
-    <div>
-      <h2 class="text-3xl font-bold mb-2" [style.color]="'var(--text-primary)'"><app-glitch-text text="Work Experience"></app-glitch-text></h2>
-      <p [style.color]="'var(--text-muted)'">Career timeline and key contributions.</p>
+<div class="max-w-[1160px] mx-auto px-6 sm:px-10 pt-14 sm:pt-20 pb-36 space-y-24">
+  <!-- Hero -->
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+    <div class="lg:col-span-8 space-y-6">
+      <div class="inline-flex items-center gap-2.5 text-sm font-medium" style="color:var(--s-body)">
+        <app-google-mark [size]="18"></app-google-mark>
+        <span>Chrome AI Platform Lead · Google</span>
+      </div>
+      <h1 class="text-5xl sm:text-6xl lg:text-[72px] font-semibold tracking-[-0.042em] leading-[0.98]" style="color:var(--s-ink)">
+        Building the<br />Intelligent Web.
+      </h1>
+      <p class="text-[18px] sm:text-[19px] leading-[1.6] max-w-[54ch]" style="color:var(--s-body)">
+        I direct engineering strategy and execution for integrating AI directly into Google Chrome — leading 25+ engineers across on-device Gemini Nano, server-side and Private Inference, WebNN, and Built-In AI Web APIs. Outside Google, I build software across web, mobile, and living-room TVs.
+      </p>
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <a routerLink="/career" class="btn-primary px-6 py-3 rounded-full text-sm font-semibold no-underline">
+          View Career
+        </a>
+        <a routerLink="/apps" class="btn-secondary px-6 py-3 rounded-full text-sm font-medium no-underline">
+          Explore Apps →
+        </a>
+      </div>
     </div>
-    <i class="bi bi-briefcase text-blue-500 opacity-50 text-3xl"></i>
-  </div>
 
-  <div class="relative border-l-2 ml-3 md:ml-6 space-y-16" [style.border-color]="'var(--border-glass)'">
-    <div *ngFor="let job of jobs; let idx = index" class="relative pl-8 md:pl-12 group">
-      <div class="absolute -left-[7px] top-2 w-[12px] h-[12px] rounded-full border-2 border-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.5)]" [style.background-color]="'var(--bg-main)'"></div>
-
-      <div class="flex flex-col md:flex-row md:items-start justify-between mb-4 gap-2">
-        <div>
-          <h3 class="text-2xl font-bold group-hover:text-blue-400 transition-colors" [style.color]="'var(--text-primary)'">{{ job.role }}</h3>
-          <div class="text-lg font-medium" [style.color]="'var(--text-secondary)'">{{ job.company }}</div>
+    <div class="lg:col-span-4">
+      <div class="surface-card p-6 space-y-4">
+        <div class="flex items-center justify-between text-xs font-medium">
+          <span style="color:var(--s-meta)">Current Role</span>
+          <span class="inline-flex items-center gap-1.5" style="color:var(--s-ink)">
+            <app-google-mark [size]="14"></app-google-mark>
+            Google
+          </span>
         </div>
-        <div class="text-sm font-mono text-right px-3 py-1 rounded border" [style.color]="'var(--text-muted)'" [style.background-color]="'var(--bg-card)'" [style.border-color]="'var(--border-glass) !important'">
-          <div>{{ job.period }}</div>
-          <div>{{ job.location }}</div>
+        <dl class="space-y-3 text-sm m-0">
+          <div class="flex items-baseline justify-between gap-4 pt-3" style="border-top:1px solid var(--s-hairline)">
+            <dt style="color:var(--s-meta)">Scope</dt>
+            <dd class="font-medium text-right m-0" style="color:var(--s-ink)">Chrome AI Platform</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-4 pt-3" style="border-top:1px solid var(--s-hairline)">
+            <dt style="color:var(--s-meta)">Team</dt>
+            <dd class="font-medium text-right m-0" style="color:var(--s-ink)">25+ Engineers</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-4 pt-3" style="border-top:1px solid var(--s-hairline)">
+            <dt style="color:var(--s-meta)">Independent Apps</dt>
+            <dd class="text-right m-0" style="color:var(--s-body)">CartoWeather · Lisette · WebAI Studio · Noel</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Current Role at Google + Interactive Chrome AI Stack Blueprint -->
+  <section class="space-y-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="space-y-1">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] m-0" style="color:var(--s-accent)">Current Leadership</p>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] m-0" style="color:var(--s-ink)">Chrome AI Platform at Google</h2>
+      </div>
+      <a routerLink="/career" fragment="career-role-chrome-ai" class="text-sm font-medium no-underline hover:underline" style="color:var(--s-accent)">
+        Full career timeline →
+      </a>
+    </div>
+
+    <div class="surface-card grid grid-cols-1 lg:grid-cols-12">
+      <div class="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between gap-7">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-3">
+            <div class="inline-flex items-center gap-2.5 text-sm font-semibold" style="color:var(--s-ink)">
+              <app-google-mark [size]="20"></app-google-mark>
+              <span>Google · Chrome</span>
+            </div>
+            <span class="text-xs font-medium" style="color:var(--s-meta)">2024 – Present · 25+ Engineers</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] m-0" style="color:var(--s-ink)">Chrome AI Platform Lead</h3>
+          <p class="text-[15.5px] leading-relaxed m-0" style="color:var(--s-body)">
+            Leading multiple specialized teams across the full Chrome AI stack — from Gemini Nano on-device optimization, server-side inference, and Private Inference protocols to Built-In AI Web APIs, WebNN, and model quality pipelines.
+          </p>
+          <ul class="space-y-2.5 text-sm m-0 p-0 list-none" style="color:var(--s-body)">
+            <li class="flex gap-2.5"><span style="color:var(--s-accent)" aria-hidden="true">•</span><span><strong style="color:var(--s-ink)">Hybrid AI for Chrome Features:</strong> On-device and server-side AI powering core browser features.</span></li>
+            <li class="flex gap-2.5"><span style="color:var(--s-accent)" aria-hidden="true">•</span><span><strong style="color:var(--s-ink)">Built-In AI Web APIs &amp; WebNN:</strong> Free Prompt, Summarizer, Writer, Rewriter, Proofreader, Translator, Semantic Embedder, Web Speech, and WebNN APIs.</span></li>
+            <li class="flex gap-2.5"><span style="color:var(--s-accent)" aria-hidden="true">•</span><span><strong style="color:var(--s-ink)">Inference &amp; Quality Pipelines:</strong> Gemini Nano, server-side &amp; Private Inference, global delivery, human evals, and automated LoRAs.</span></li>
+          </ul>
+        </div>
+        <div>
+          <a routerLink="/career" fragment="career-role-chrome-ai" class="btn-secondary inline-flex items-center px-5 py-2.5 rounded-full text-xs font-medium no-underline">
+            Read full ownership breakdown →
+          </a>
         </div>
       </div>
 
-      <p class="mb-6 max-w-3xl leading-relaxed text-lg" [style.color]="'var(--text-muted)'">
-        {{ job.desc }}
-      </p>
-
-      <app-glass-card [className]="'!bg-blue-500/5 !border-blue-500/10'" [hover]="false">
-        <div class="flex items-center gap-2 mb-4 text-blue-400 text-xs font-bold uppercase tracking-widest">
-          <i class="bi bi-lightning-charge"></i> Key Impact
-        </div>
-        <ul class="grid gap-3">
-          <li *ngFor="let point of job.impact" class="flex items-start gap-3 text-sm" [style.color]="'var(--text-secondary)'">
-            <span class="mt-2 w-1.5 h-1.5 bg-blue-500 rounded-full shrink-0 shadow-[0_0_5px_rgba(59,130,246,0.8)]"></span>
-            <span class="leading-relaxed">{{ point }}</span>
-          </li>
-        </ul>
-      </app-glass-card>
+      <div class="lg:col-span-6 border-t lg:border-t-0 lg:border-l" style="border-color:var(--s-hairline)">
+        <app-chrome-ai-blueprint></app-chrome-ai-blueprint>
+      </div>
     </div>
-  </div>
-</div>
+  </section>
 
-<div id="education" class="space-y-12 animate-fade-in pt-24 pb-20 border-t" [style.border-color]="'var(--border-glass)'">
-  <div class="flex items-end justify-between border-b pb-6" [style.border-color]="'var(--border-glass)'">
-    <div>
-      <h2 class="text-3xl font-bold mb-2" [style.color]="'var(--text-primary)'"><app-glitch-text text="Education"></app-glitch-text></h2>
-      <p [style.color]="'var(--text-muted)'">Academic background and degrees.</p>
+  <!-- Apps & Labs (4 Flagship Apps) -->
+  <section class="space-y-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="space-y-1">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] m-0" style="color:var(--s-accent)">Apps &amp; Labs</p>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] m-0" style="color:var(--s-ink)">Software I build independently</h2>
+      </div>
+      <a routerLink="/apps" class="text-sm font-medium no-underline hover:underline" style="color:var(--s-accent)">
+        All apps &amp; open source →
+      </a>
     </div>
-    <i class="bi bi-mortarboard text-blue-500 opacity-50 text-3xl"></i>
-  </div>
 
-  <div class="relative border-l-2 ml-3 md:ml-6 space-y-16" [style.border-color]="'var(--border-glass)'">
-    <div *ngFor="let edu of education; let idx = index" class="relative pl-8 md:pl-12 group">
-      <div class="absolute -left-[7px] top-2 w-[12px] h-[12px] rounded-full border-2 border-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.5)]" [style.background-color]="'var(--bg-main)'"></div>
-
-      <div class="flex flex-col md:flex-row md:items-start justify-between mb-4 gap-2">
-        <div>
-          <h3 class="text-2xl font-bold group-hover:text-blue-400 transition-colors" [style.color]="'var(--text-primary)'">{{ edu.degree }} - {{ edu.major }}</h3>
-          <div class="text-lg font-medium" [style.color]="'var(--text-secondary)'">{{ edu.institution }}</div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <a *ngFor="let app of flagshipApps"
+         [routerLink]="app.route"
+         class="group surface-card flex flex-col no-underline">
+        <div class="aspect-[16/10] overflow-hidden"
+             [style.background]="app.imageSurfaceBg || 'var(--s-media-bg)'">
+          <img [src]="app.imageSrc"
+               [alt]="app.imageAlt"
+               [attr.width]="app.imageWidth"
+               [attr.height]="app.imageHeight"
+               loading="lazy"
+               class="art-media w-full h-full object-cover"
+               [class.object-top]="app.imageObjectTop" />
         </div>
-        <div class="text-sm font-mono text-right px-3 py-1 rounded border" [style.color]="'var(--text-muted)'" [style.background-color]="'var(--bg-card)'" [style.border-color]="'var(--border-glass) !important'">
-          <div>Graduated: {{ edu.graduationYear }}</div>
-          <div>{{ edu.location }}</div>
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2 text-xs font-medium">
+              <span [style.color]="app.statusTone === 'emerald' ? 'var(--s-emerald)' : 'var(--s-amber)'">{{ app.statusLabel }}</span>
+              <span style="color:var(--s-accent)">{{ app.ctaLabel }}</span>
+            </div>
+            <h3 class="text-2xl font-semibold tracking-[-0.025em] m-0" style="color:var(--s-ink)">{{ app.name }}</h3>
+            <p class="text-[14.5px] leading-relaxed m-0" style="color:var(--s-body)">
+              {{ app.shortDescription }}
+            </p>
+          </div>
+          <div class="text-xs font-medium" style="color:var(--s-meta)">{{ app.domainLabel }}</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Experience Snapshot (Deep-links into Career anchors) -->
+  <section class="space-y-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="space-y-1">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] m-0" style="color:var(--s-accent)">Experience</p>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] m-0" style="color:var(--s-ink)">Where I’ve built &amp; led teams</h2>
+      </div>
+      <a routerLink="/career" class="text-sm font-medium no-underline hover:underline" style="color:var(--s-accent)">
+        Full timeline →
+      </a>
+    </div>
+
+    <div class="rounded-2xl overflow-hidden" style="border-bottom:1px solid var(--s-hairline)">
+      <a *ngFor="let role of careerRoles"
+         [routerLink]="['/career']"
+         [fragment]="'career-role-' + role.id"
+         class="ledger-row px-4 sm:px-5 py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-center no-underline">
+        <div class="sm:col-span-3 flex items-center gap-2.5 text-sm font-semibold" style="color:var(--s-ink)">
+          <app-google-mark *ngIf="role.companyMark === 'google'" [size]="18"></app-google-mark>
+          <span *ngIf="role.companyMark === 'google'">Google</span>
+          <span *ngIf="role.companyMark === 'appdirect'" class="tracking-[-0.02em]">AppDirect</span>
+          <span *ngIf="role.companyMark === 'boostmi'" class="font-bold lowercase tracking-[-0.03em]">boostmi</span>
+          <span *ngIf="role.companyMark === 'eaton'" class="font-extrabold uppercase tracking-[0.06em] text-xs">EATON · CYME</span>
+        </div>
+        <div class="sm:col-span-6 ledger-title text-[15px] font-medium" style="color:var(--s-ink)">
+          {{ role.title }}
+        </div>
+        <div class="sm:col-span-3 text-xs sm:text-right font-instrument" style="color:var(--s-meta)">
+          {{ role.period }}
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Education & Open Source -->
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="surface-card p-6 sm:p-7 space-y-4">
+      <p class="text-xs font-semibold uppercase tracking-[0.14em] m-0" style="color:var(--s-accent)">Education</p>
+      <div class="space-y-4 text-sm">
+        <div *ngFor="let edu of education" class="flex items-baseline justify-between gap-4">
+          <div>
+            <div class="font-semibold" style="color:var(--s-ink)">{{ edu.institution }}</div>
+            <div class="text-xs mt-0.5" style="color:var(--s-body)">{{ edu.degree }}, {{ edu.major }} · {{ edu.location }}</div>
+          </div>
+          <span class="text-xs font-instrument shrink-0" style="color:var(--s-meta)">{{ edu.graduationYear }}</span>
         </div>
       </div>
-
-      <p *ngIf="edu.description" class="mb-6 max-w-3xl leading-relaxed text-lg" [style.color]="'var(--text-muted)'">
-        {{ edu.description }}
-      </p>
     </div>
-  </div>
-</div>
 
+    <div class="surface-card p-6 sm:p-7 space-y-4">
+      <p class="text-xs font-semibold uppercase tracking-[0.14em] m-0" style="color:var(--s-accent)">Open Source</p>
+      <div class="space-y-3 text-sm">
+        <a href="https://pristine.etiennenoel.com" target="_blank" rel="noopener noreferrer"
+           class="flex items-baseline justify-between gap-4 no-underline group">
+          <div>
+            <div class="font-semibold group-hover:underline" style="color:var(--s-ink)">Pristine-TS ↗</div>
+            <div class="text-xs mt-0.5" style="color:var(--s-body)">Modular, strongly typed TypeScript backend framework</div>
+          </div>
+          <span class="text-xs shrink-0" style="color:var(--s-meta)">Creator</span>
+        </a>
+        <a href="https://github.com/microsoft/tsyringe" target="_blank" rel="noopener noreferrer"
+           class="flex items-baseline justify-between gap-4 pt-3 no-underline group"
+           style="border-top:1px solid var(--s-hairline)">
+          <div>
+            <div class="font-semibold group-hover:underline" style="color:var(--s-ink)">Microsoft TSyringe ↗</div>
+            <div class="text-xs mt-0.5" style="color:var(--s-body)">Lightweight TypeScript dependency injection container</div>
+          </div>
+          <span class="text-xs shrink-0" style="color:var(--s-meta)">4M+ / mo</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="pt-8 flex flex-wrap items-center justify-between gap-4 text-xs"
+          style="border-top:1px solid var(--s-hairline);color:var(--s-meta)">
+    <span>© {{ currentYear }} Etienne Noël · San Francisco</span>
+    <div class="flex items-center gap-5">
+      <a href="https://github.com/etiennenoel" target="_blank" rel="noopener noreferrer" class="no-underline hover:underline" style="color:var(--s-body)">GitHub</a>
+      <a href="https://www.linkedin.com/in/enoel19/" target="_blank" rel="noopener noreferrer" class="no-underline hover:underline" style="color:var(--s-body)">LinkedIn</a>
+      <a href="https://x.com/etiennenoel" target="_blank" rel="noopener noreferrer" class="no-underline hover:underline" style="color:var(--s-body)">X</a>
+      <a routerLink="/contact-me" class="no-underline hover:underline" style="color:var(--s-body)">Contact</a>
+    </div>
+  </footer>
+</div>

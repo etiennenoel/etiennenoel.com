@@ -1,0 +1,504 @@
+<div class="world-cartoweather-surface min-h-screen relative">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Brand Header (Official CartoWeather Map Pin + Two-Tone Wordmark) -->
+  <header class="border-b border-white/[0.08] bg-[#070E1C]/90 backdrop-blur-xl sticky top-0 z-30">
+    <div class="max-w-[1300px] mx-auto px-6 sm:px-10 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <a routerLink="/apps" class="px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs text-[#A5B8D4] hover:text-white hover:border-[#5AB4FF]/50 no-underline">
+          ← All Apps
+        </a>
+        <div class="inline-flex items-center gap-2.5">
+          <app-cartoweather-pin [size]="28"></app-cartoweather-pin>
+          <span class="text-base font-bold tracking-[-0.025em]">
+            <span class="text-[#F0F6FC]">Carto</span><span class="text-[#5AB4FF]">Weather</span>
+          </span>
+        </div>
+      </div>
+
+      <a href="https://cartoweather.com" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#3D8FE0] hover:bg-[#5AB4FF] text-[#050A14] text-xs font-semibold shadow-[0_0_24px_rgba(90,180,255,0.35)] transition-colors no-underline">
+        <span class="w-2 h-2 rounded-full bg-[#050A14]/70 live-pip" aria-hidden="true"></span>
+        Open cartoweather.com ↗
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Act I: Hero + Real Live Capture of cartoweather.com <-> Interactive Map Toggle -->
+    <section class="relative overflow-hidden py-12 sm:py-16 px-6 sm:px-10"
+             style="background:radial-gradient(920px 460px at 70% 10%, rgba(61,143,224,0.16), transparent 68%), #050A14">
+      <div class="max-w-[1300px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 space-y-6">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#5AB4FF] m-0">
+            Live · 153,000+ Cities · 1940–Today
+          </p>
+          <h1 class="text-4xl sm:text-[56px] font-semibold tracking-[-0.035em] leading-[1.01] text-[#F0F6FC] m-0">
+            The world’s weather, live and back to 1940.
+          </h1>
+          <p class="text-[16px] text-[#A8BAD4] leading-[1.65] max-w-[46ch] m-0">
+            CartoWeather brings real-time forecasts, a live day/night terminator, 80+ years of ERA5 and NOAA history, and burn-in-safe OLED screensavers into one cohesive app across Web, Apple, Android, and living-room TVs.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="https://cartoweather.com" target="_blank" rel="noopener noreferrer"
+               class="px-6 py-3 rounded-full bg-[#F0F6FC] hover:bg-white text-[#050A14] text-sm font-semibold transition-colors no-underline">
+              Launch cartoweather.com ↗
+            </a>
+            <a href="#cw-oled-observatory"
+               class="px-5 py-3 rounded-full bg-[#10203A]/85 border border-[#5AB4FF]/35 text-[#D8E9FF] hover:border-[#5AB4FF] text-sm font-medium transition-colors no-underline">
+              OLED Screensaver Lab ↓
+            </a>
+          </div>
+          <dl class="grid grid-cols-3 gap-4 pt-5 border-t border-white/[0.09] text-xs m-0">
+            <div><dt class="text-[#7E92B0]">Cities</dt><dd class="text-sm font-semibold text-[#F0F6FC] mt-0.5 tabular m-0">153,000+</dd></div>
+            <div><dt class="text-[#7E92B0]">Archive</dt><dd class="text-sm font-semibold text-[#F7B955] mt-0.5 tabular m-0">1940–Today</dd></div>
+            <div><dt class="text-[#7E92B0]">Surfaces</dt><dd class="text-sm font-semibold text-[#5AB4FF] mt-0.5 m-0">Web · Apple · Android · TV</dd></div>
+          </dl>
+        </div>
+
+        <div class="lg:col-span-7 space-y-3">
+          <div class="rounded-2xl overflow-hidden border border-[#5AB4FF]/25 bg-[#081224] shadow-[0_34px_88px_-22px_rgba(0,0,0,0.92)]">
+            <div class="px-4 py-2.5 bg-[#0C1830] border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2 font-instrument text-[11px] text-[#8FA5C4]">
+                <span class="w-2 h-2 rounded-full bg-[#34D399]" aria-hidden="true"></span>
+                <span>cartoweather.com</span>
+              </div>
+              <div class="inline-flex items-center gap-1 p-0.5 rounded-full bg-[#060D1A] border border-white/10 text-[11px]" role="group" aria-label="Hero preview mode">
+                <button type="button" (click)="setHeroMode('capture')" [attr.aria-pressed]="heroMode === 'capture'"
+                        class="px-3 py-1 rounded-full cursor-pointer transition-colors"
+                        [ngClass]="heroMode === 'capture' ? 'bg-[#5AB4FF] text-[#050A14] font-semibold' : 'text-[#9BB0CE] hover:text-white font-medium'">
+                  Live Web App
+                </button>
+                <button type="button" (click)="setHeroMode('map')" [attr.aria-pressed]="heroMode === 'map'"
+                        class="px-3 py-1 rounded-full cursor-pointer transition-colors"
+                        [ngClass]="heroMode === 'map' ? 'bg-[#5AB4FF] text-[#050A14] font-semibold' : 'text-[#9BB0CE] hover:text-white font-medium'">
+                  Interactive Map
+                </button>
+              </div>
+            </div>
+
+            <div [class.hidden]="heroMode !== 'capture'" class="relative bg-[#081224]">
+              <img src="/images/redesign/cartoweather-live-web.jpg"
+                   alt="Live capture of cartoweather.com showing global MapLibre weather map, solar terminator, San Ramon sidebar, Today vs Normal bar, and floating Day Tape"
+                   width="1440" height="1039" fetchpriority="high"
+                   class="w-full h-auto block" />
+            </div>
+
+            <div [class.hidden]="heroMode !== 'map'" class="relative aspect-[16/10] bg-[#040B1A]">
+              <canvas #heroCanvas class="absolute inset-0 w-full h-full block" aria-label="Interactive CartoWeather world map"></canvas>
+              <div class="absolute top-3 left-3 right-3 z-10 flex flex-wrap items-center justify-between gap-2">
+                <div class="inline-flex items-center gap-1 p-1 rounded-full bg-[#050C1B]/85 border border-[#5AB4FF]/25 backdrop-blur-xl">
+                  <button type="button" (click)="setHeroEra('live')" [attr.aria-pressed]="heroEra === 'live'"
+                          class="px-3 py-1 rounded-full text-xs font-medium cursor-pointer"
+                          [ngClass]="heroEra === 'live' ? 'bg-[#5AB4FF] text-[#050A14] font-semibold' : 'text-[#9BB0CE]'">Live</button>
+                  <button type="button" (click)="setHeroEra('forecast')" [attr.aria-pressed]="heroEra === 'forecast'"
+                          class="px-3 py-1 rounded-full text-xs font-medium cursor-pointer"
+                          [ngClass]="heroEra === 'forecast' ? 'bg-[#22D3EE] text-[#050A14] font-semibold' : 'text-[#9BB0CE]'">+4 Days</button>
+                  <button type="button" (click)="setHeroEra('1998')" [attr.aria-pressed]="heroEra === '1998'"
+                          class="px-3 py-1 rounded-full text-xs font-medium cursor-pointer"
+                          [ngClass]="heroEra === '1998' ? 'bg-[#F7B955] text-[#050A14] font-semibold' : 'text-[#9BB0CE]'">1998 Ice Storm</button>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-[#050C1B]/85 border border-white/10 font-instrument text-[11px] text-[#F0F6FC]">
+                  {{ heroEpochReadout }}
+                </span>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-[#7E92B0] text-right m-0">
+            Live capture of cartoweather.com — MapLibre globe, Navy &amp; Atlas OLED styles, Today vs. Normal bar, and 1940–today Time Machine.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Act II: Signature Climate Features (Today Against the Record, Warming Stripes, Trip Planner) -->
+    <section class="bg-[#070E1C] py-16 px-6 sm:px-10 border-t border-white/[0.08]">
+      <div class="max-w-[1300px] mx-auto space-y-8">
+        <div class="space-y-1">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#5AB4FF] m-0">More Than a Forecast</p>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#F0F6FC] m-0">Weather put in 80 years of context.</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-7 rounded-2xl bg-[#0D1A30] border border-[#5AB4FF]/20 p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs font-semibold uppercase tracking-[0.12em] text-[#5AB4FF]">Today Against the Record</span>
+                <div class="inline-flex items-center gap-1 p-0.5 rounded-full bg-[#071020] border border-white/10 text-xs" role="group" aria-label="Select city record">
+                  <button *ngFor="let city of normalCities" type="button"
+                          (click)="selectNormalCity(city)"
+                          [attr.aria-pressed]="selectedCity.key === city.key"
+                          class="px-3 py-1 rounded-full cursor-pointer transition-colors"
+                          [ngClass]="selectedCity.key === city.key ? 'bg-[#5AB4FF] text-[#050A14] font-semibold' : 'text-[#9BB0CE] hover:text-white'">
+                    {{ city.name }}
+                  </button>
+                </div>
+              </div>
+
+              <h3 class="text-xl sm:text-2xl font-semibold text-[#F0F6FC] tracking-[-0.02em] m-0">{{ selectedCity.headline }}</h3>
+
+              <div class="pt-6 pb-2 space-y-2.5">
+                <div class="relative h-2.5 rounded-full bg-white/10">
+                  <div class="absolute top-0 bottom-0 rounded-full bg-[#5AB4FF]/65 transition-all duration-300"
+                       [style.left]="normalBandLeftPct" [style.width]="normalBandWidthPct"></div>
+                  <div class="absolute -top-2.5 flex flex-col items-center -translate-x-1/2 transition-all duration-300"
+                       [style.left]="todayMarkerLeftPct">
+                    <span class="text-[11px] font-semibold text-[#F0F6FC] whitespace-nowrap -mt-5 mb-1 font-instrument">
+                      Today {{ selectedCity.todayHigh }}°
+                    </span>
+                    <span class="w-1 h-7 rounded-full bg-[#F0F6FC] shadow-[0_0_10px_rgba(255,255,255,0.65)]"></span>
+                  </div>
+                </div>
+                <div class="grid grid-cols-4 text-xs pt-1 font-instrument">
+                  <div><div class="text-[#F0F6FC] font-semibold">{{ selectedCity.recCold }}°</div><div class="text-[11px] text-[#7E92B0]">record cold</div></div>
+                  <div class="text-center"><div class="text-[#F0F6FC] font-semibold">{{ selectedCity.normLow }}°</div><div class="text-[11px] text-[#7E92B0]">normal low</div></div>
+                  <div class="text-center"><div class="text-[#F0F6FC] font-semibold">{{ selectedCity.normHigh }}°</div><div class="text-[11px] text-[#7E92B0]">normal high</div></div>
+                  <div class="text-right"><div class="text-[#F0F6FC] font-semibold">{{ selectedCity.recHot }}°</div><div class="text-[11px] text-[#7E92B0]">record hot</div></div>
+                </div>
+              </div>
+            </div>
+
+            <ul class="space-y-1.5 text-xs text-[#9AB0CE] pt-4 border-t border-white/[0.08] m-0 p-0 list-none">
+              <li class="flex items-center gap-2"><span class="w-1 h-3 rounded-full bg-[#F0F6FC] inline-block" aria-hidden="true"></span><span>Today’s high, {{ selectedCity.todayHigh }}°</span></li>
+              <li class="flex items-center gap-2"><span class="w-3 h-1.5 rounded-full bg-[#5AB4FF]/75 inline-block" aria-hidden="true"></span><span>A normal {{ selectedCity.dateLabel }}, from night low ({{ selectedCity.normLow }}°) to afternoon high ({{ selectedCity.normHigh }}°)</span></li>
+              <li class="flex items-center gap-2"><span class="w-3 h-1 rounded-full bg-white/25 inline-block" aria-hidden="true"></span><span>Every {{ selectedCity.dateLabel }} on record: {{ selectedCity.recCold }}° in {{ selectedCity.recColdYr }} to {{ selectedCity.recHot }}° in {{ selectedCity.recHotYr }}</span></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <div class="flex-1 rounded-2xl bg-[#0D1A30] border border-white/[0.09] p-6 space-y-3.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold uppercase tracking-[0.12em] text-[#F7B955]">How the Climate Changed</span>
+                <span class="font-instrument text-[#8FA5C4]">1940–2026</span>
+              </div>
+              <h3 class="text-lg font-semibold text-[#F0F6FC] m-0">Warming stripes &amp; 12-month climate calendar</h3>
+              <div class="h-9 rounded-lg overflow-hidden flex border border-white/10" role="img" aria-label="1940 to 2026 warming stripes visualization">
+                <span *ngFor="let stripe of warmingStripes" class="flex-1 h-full" [style.background]="stripe.color" [attr.title]="stripe.title"></span>
+              </div>
+              <p class="text-xs text-[#9AB0CE] leading-relaxed m-0">
+                Compare any city’s recent decade against 1940–present ERA5 records, explore monthly 1991–2020 normals, and export shareable charts.
+              </p>
+            </div>
+
+            <div class="flex-1 rounded-2xl bg-[#0D1A30] border border-white/[0.09] p-6 space-y-3">
+              <div class="text-xs font-semibold uppercase tracking-[0.12em] text-[#5AB4FF]">Trip Planner</div>
+              <h3 class="text-lg font-semibold text-[#F0F6FC] m-0">Know what weather to expect before you travel</h3>
+              <p class="text-xs text-[#9AB0CE] leading-relaxed m-0">
+                Pick any destination and date range to inspect 30-year odds of wet, snowy, or clear days alongside 10th–90th percentile temperature bands.
+              </p>
+              <div class="grid grid-cols-3 gap-2 pt-1 text-xs font-instrument">
+                <div class="rounded-lg bg-[#071020] border border-white/[0.07] px-3 py-2"><div class="text-[#7E92B0] text-[10px]">Typical High</div><div class="text-[#F0F6FC] font-semibold">15°C</div></div>
+                <div class="rounded-lg bg-[#071020] border border-white/[0.07] px-3 py-2"><div class="text-[#7E92B0] text-[10px]">Usually</div><div class="text-[#5AB4FF] font-semibold">11°–17°</div></div>
+                <div class="rounded-lg bg-[#071020] border border-white/[0.07] px-3 py-2"><div class="text-[#7E92B0] text-[10px]">Rain Odds</div><div class="text-[#F7B955] font-semibold">31%</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Act III: Living-Room OLED & macOS Screensavers Gallery -->
+    <section class="bg-[#020408] py-16 sm:py-20 px-6 sm:px-10 border-t border-white/[0.08]">
+      <div class="max-w-[1300px] mx-auto space-y-8">
+        <div class="space-y-1">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#F7B955] m-0">Latest Work · OLED Ambient Mode</p>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#F0F6FC] m-0">Built for 65&quot; OLED TVs &amp; Multi-Monitor Macs</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <figure class="m-0 rounded-2xl overflow-hidden border border-white/10 bg-black flex flex-col">
+            <div class="aspect-[16/10] overflow-hidden">
+              <img src="/images/redesign/cartoweather-oled-atlas.jpg" alt="CartoWeather living-room OLED Atlas solar twilight map"
+                   width="1160" height="647" loading="lazy" class="w-full h-full object-cover" />
+            </div>
+            <figcaption class="p-4 space-y-1">
+              <div class="text-sm font-medium text-white">Atlas · Living Map</div>
+              <p class="text-xs text-[#9BB0CE] m-0">Plots your pinned cities along the golden twilight line over pure black so OLED pixels stay off.</p>
+            </figcaption>
+          </figure>
+          <figure class="m-0 rounded-2xl overflow-hidden border border-white/10 bg-black flex flex-col">
+            <div class="aspect-[16/10] overflow-hidden">
+              <img src="/images/redesign/cartoweather-oled-christmas.jpg" alt="CartoWeather White Christmas 80-year ledger on OLED TV"
+                   width="1160" height="647" loading="lazy" class="w-full h-full object-cover" />
+            </div>
+            <figcaption class="p-4 space-y-1">
+              <div class="text-sm font-medium text-white">Calendar &amp; Holiday Editions</div>
+              <p class="text-xs text-[#9BB0CE] m-0">Special seasonal editions — White Christmas snow odds, Remembrance Day broadsheet, New Year, and local milestones.</p>
+            </figcaption>
+          </figure>
+          <figure class="m-0 rounded-2xl overflow-hidden border border-white/10 bg-black flex flex-col">
+            <div class="aspect-[16/10] overflow-hidden">
+              <img src="/images/redesign/cartoweather-mac-saver.jpg" alt="CartoWeather macOS dual Apple Studio Display screensaver"
+                   width="1160" height="647" loading="lazy" class="w-full h-full object-cover" />
+            </div>
+            <figcaption class="p-4 space-y-1">
+              <div class="text-sm font-medium text-white">Synced Multi-Display macOS .saver</div>
+              <p class="text-xs text-[#9BB0CE] m-0">Native macOS screensaver supporting Complementary Chapters, Staggered Cities, or Mirrored displays.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Act IV: Photorealistic Interactive OLED Simulator -->
+    <section id="cw-oled-observatory" class="scroll-mt-20 bg-[#000000] py-20 px-6 sm:px-10 border-t border-white/10">
+      <div class="max-w-[1300px] mx-auto space-y-8">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#F7B955] m-0">Interactive OLED Simulator</p>
+            <h2 class="text-3xl sm:text-5xl font-medium tracking-[-0.035em] leading-[1.06] text-white m-0">
+              Designed to disappear into the room.
+            </h2>
+            <p class="text-[15.5px] text-[#9BB0CE] leading-relaxed m-0">
+              Every chapter keeps most pixels pure black to prevent OLED burn-in, dims smoothly from Day to Night, and rotates scenes through a calm 4-second black reset.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-5 text-xs bg-[#08090C] border border-white/10 rounded-2xl px-5 py-3.5">
+            <div>
+              <div class="text-[#7E899B]">Pixels Off (Pure Black)</div>
+              <div class="text-base text-[#6EE7B7] font-semibold font-instrument mt-0.5">{{ metrics.pureBlackPct }}</div>
+            </div>
+            <span class="w-px h-7 bg-white/10" aria-hidden="true"></span>
+            <div>
+              <div class="text-[#7E899B]">Avg. Brightness</div>
+              <div class="text-base text-[#DCEAFF] font-semibold font-instrument mt-0.5">{{ metrics.aplPct }}</div>
+            </div>
+            <span class="w-px h-7 bg-white/10" aria-hidden="true"></span>
+            <div>
+              <div class="text-[#7E899B]">Room Light</div>
+              <div class="text-base text-[#F7B955] font-semibold font-instrument mt-0.5">{{ metrics.nitsLabel }}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 py-3 border-y border-white/10">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="group" aria-label="OLED chapter selector">
+            <button *ngFor="let ch of oledChapters" type="button"
+                    (click)="setOledMode(ch.id)"
+                    [attr.aria-pressed]="oledMode === ch.id"
+                    class="px-3.5 py-1.5 rounded-full text-xs cursor-pointer transition-colors whitespace-nowrap"
+                    [ngClass]="oledMode === ch.id ? 'bg-[#5AB4FF] text-[#050A14] font-semibold' : 'bg-[#0B0F1A] text-[#9BB0CE] hover:text-white font-medium'">
+              {{ ch.label }}
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <div class="inline-flex rounded-full bg-[#0D1017] border border-white/10 p-0.5" role="group" aria-label="Room light brightness">
+              <button type="button" (click)="setCircadian('day')" [attr.aria-pressed]="circKey === 'day'"
+                      class="px-2.5 py-1 rounded-full cursor-pointer"
+                      [ngClass]="circKey === 'day' ? 'bg-[#D98A4E] text-[#020817] font-semibold' : 'text-[#9BB0CE]'">Day</button>
+              <button type="button" (click)="setCircadian('evening')" [attr.aria-pressed]="circKey === 'evening'"
+                      class="px-2.5 py-1 rounded-full cursor-pointer"
+                      [ngClass]="circKey === 'evening' ? 'bg-[#D98A4E] text-[#020817] font-semibold' : 'text-[#9BB0CE]'">Evening</button>
+              <button type="button" (click)="setCircadian('night')" [attr.aria-pressed]="circKey === 'night'"
+                      class="px-2.5 py-1 rounded-full cursor-pointer"
+                      [ngClass]="circKey === 'night' ? 'bg-[#D98A4E] text-[#020817] font-semibold' : 'text-[#9BB0CE]'">Night</button>
+            </div>
+            <button type="button" (click)="toggleWearEq()" [attr.aria-pressed]="wearEqOn"
+                    class="px-3 py-1.5 rounded-full border cursor-pointer transition-colors"
+                    [ngClass]="wearEqOn ? 'border-[#F59E0B] text-[#FDE047]' : 'border-white/15 text-[#9BB0CE] hover:text-white'">
+              Burn-In Heatmap
+            </button>
+            <button type="button" (click)="toggleProofSheet()" [attr.aria-pressed]="proofOpen"
+                    class="px-3 py-1.5 rounded-full border border-[#5AB4FF]/45 text-[#A3C6FF] hover:bg-[#5AB4FF]/15 cursor-pointer">
+              Scrub 80-Yr Data
+            </button>
+            <button type="button" (click)="triggerEclipse()"
+                    class="px-3 py-1.5 rounded-full border border-white/15 text-[#DCEAFF] hover:border-white/40 cursor-pointer">
+              4s Black Reset
+            </button>
+            <button type="button" (click)="toggleMacDual()" [attr.aria-pressed]="macDualOn"
+                    class="px-3 py-1.5 rounded-full border border-[#F7B955]/50 text-[#F7B955] hover:bg-[#F7B955]/15 cursor-pointer">
+              2nd Portrait Screen: {{ macDualOn ? 'On' : 'Off' }}
+            </button>
+          </div>
+        </div>
+
+        <div class="grid gap-6 items-stretch" [ngClass]="macDualOn ? 'grid-cols-1 lg:grid-cols-12' : 'grid-cols-1'">
+          <div class="cw-hardware-chamfer" [class.lg:col-span-8]="macDualOn" [style.boxShadow]="oledWallShadow">
+            <div class="cw-oled-bezel">
+              <div class="cw-screen-16x9">
+                <canvas #oledCanvas aria-label="CartoWeather OLED simulator screen"></canvas>
+                <canvas #wearCanvas class="pointer-events-none transition-opacity duration-300" [style.opacity]="wearEqOn ? 1 : 0" style="z-index:25" aria-hidden="true"></canvas>
+
+                <!-- Circadian-Dimmed Chapter Overlay -->
+                <div class="cw-oled-overlay absolute inset-0 z-20 pointer-events-none"
+                     [style.opacity]="overlayOpacity"
+                     [style.filter]="circKey === 'night' ? 'sepia(0.18)' : 'none'">
+                  <!-- Morning -->
+                  <div *ngIf="oledMode === 'morning'" class="h-full px-[6%] py-[5.5%] flex flex-col justify-between">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <div>
+                        <div class="text-xl sm:text-3xl font-light tracking-[0.08em] text-[#EFE9DC]">SEATTLE</div>
+                        <div class="text-xs sm:text-sm text-[#8FA2BA] mt-0.5">High 11° · Low 5° · Dry commute</div>
+                      </div>
+                      <div class="flex items-baseline gap-4 sm:gap-6 tabular">
+                        <span class="text-4xl sm:text-6xl font-extralight text-[#EFE9DC]">8°</span>
+                        <span class="text-2xl sm:text-4xl font-extralight text-[#C6C0B4]">07:14</span>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-4 gap-3 pt-3 border-t border-white/10 text-xs text-[#8E9EB3]">
+                      <div><div class="text-[#DCE4EF]">San Francisco</div><div class="font-instrument">07:14 · 12°</div></div>
+                      <div><div class="text-[#DCE4EF]">Palm Springs</div><div class="font-instrument">07:14 · 14°</div></div>
+                      <div><div class="text-[#DCE4EF]">Austin</div><div class="font-instrument">09:14 · 17°</div></div>
+                      <div><div class="text-[#DCE4EF]">Montréal</div><div class="font-instrument">10:14 · -2°</div></div>
+                    </div>
+                  </div>
+
+                  <!-- Atlas -->
+                  <div *ngIf="oledMode === 'atlas'" class="h-full px-[5.5%] py-[7%] flex flex-col justify-end">
+                    <div class="max-w-[44%] space-y-1.5">
+                      <div class="text-[10px] sm:text-xs font-medium tracking-[0.14em] uppercase text-[#8A94A3]">Your Constellation</div>
+                      <div class="text-xl sm:text-[32px] font-light tracking-[-0.02em] text-[#F0EDE6] leading-[1.12]">
+                        Miami is 21° warmer<br />than Montréal tonight.
+                      </div>
+                      <div class="text-xs sm:text-sm text-[#7E8898] pt-0.5">Clear twilight across the Pacific; calm winds moving inland.</div>
+                    </div>
+                  </div>
+
+                  <!-- Horizon -->
+                  <div *ngIf="oledMode === 'horizon'" class="h-full px-[6%] py-[6%] flex flex-col justify-between">
+                    <div class="flex items-start justify-between gap-4">
+                      <div>
+                        <div class="text-[10px] sm:text-xs font-medium uppercase tracking-[0.14em] text-[#D89A5B]">Palm Springs · Mountain Shadow</div>
+                        <div class="text-4xl sm:text-6xl font-extralight text-[#EFE9DC] tabular mt-1">19° <span class="text-xl sm:text-2xl text-[#9AA8BC]">15:55</span></div>
+                      </div>
+                      <div class="text-right max-w-xs space-y-1">
+                        <div class="text-base sm:text-2xl font-light text-[#EFE9DC] leading-snug">Sunset is 4:44 PM. Shade arrives in 6 minutes.</div>
+                        <div class="text-xs sm:text-sm text-[#95A3B6]">Mt. San Jacinto blocks 47 minutes of evening sun.</div>
+                      </div>
+                    </div>
+                    <div class="text-[11px] text-[#7A8496]">Real DEM elevation silhouette</div>
+                  </div>
+
+                  <!-- Ledger -->
+                  <div *ngIf="oledMode === 'ledger'" class="h-full px-[6%] py-[8%] flex flex-col justify-between max-w-[42%]">
+                    <div class="space-y-2.5 pt-2">
+                      <div class="text-[10px] sm:text-xs font-medium uppercase tracking-[0.14em] text-[#B8C0CC]">Montréal · Jan 6, 1998</div>
+                      <div class="font-editorial text-2xl sm:text-[40px] font-normal text-[#F2EEE7] leading-[1.06]">The morning the power grid froze.</div>
+                      <p class="text-xs sm:text-[15px] text-[#8E96A4] leading-relaxed m-0">Eighty Januaries of temperature, 1946 to today.</p>
+                    </div>
+                    <div class="space-y-0.5">
+                      <div class="text-sm sm:text-base font-medium text-[#E4E7EC]">CartoWeather</div>
+                      <div class="text-xs text-[#7D8594]">LEDGER OLED mode</div>
+                    </div>
+                  </div>
+
+                  <!-- White Christmas -->
+                  <div *ngIf="oledMode === 'christmas'" class="h-full px-[6.5%] py-[6.5%] grid grid-cols-12 gap-4 items-start">
+                    <div class="col-span-5 space-y-0.5">
+                      <div class="text-[11px] sm:text-sm uppercase tracking-[0.14em] text-[#D8D3C8]">Montréal</div>
+                      <div class="text-5xl sm:text-[74px] font-extralight text-[#F3EBDC] leading-none tabular pt-1">-4°</div>
+                      <div class="text-xl sm:text-3xl font-extralight text-[#E6DFD2] tabular pt-1.5">19:40</div>
+                      <div class="text-xs sm:text-sm text-[#9FB0C4]">Light Snow · Dec 24</div>
+                    </div>
+                    <div class="col-span-7 pl-[4%] space-y-1.5 pt-0.5">
+                      <div class="text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#C89E64]">White Christmas Ledger · 80 Years</div>
+                      <div class="text-base sm:text-[26px] font-light text-[#F2EFE8] leading-[1.18]">
+                        74% snow odds — 12 cm<br />on the ground tonight.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Broadsheet -->
+                  <div *ngIf="oledMode === 'gazette'" class="h-full px-[7%] py-[10%] flex flex-col justify-between text-[#D8CFC0] font-editorial">
+                    <div class="flex items-end justify-between gap-4 pb-2">
+                      <div class="text-xs tracking-[0.2em] uppercase leading-tight">The CartoWeather<br />Gazette</div>
+                      <div class="text-xl sm:text-3xl font-sans font-light tracking-wide tabular">MONTRÉAL · 4° · 11:00</div>
+                    </div>
+                    <div class="text-xl sm:text-3xl tracking-[0.06em] uppercase max-w-[60%]">November 11 · Remembrance Day</div>
+                    <div class="grid grid-cols-2 gap-6 text-xs sm:text-sm leading-relaxed">
+                      <div>Calm north wind · Overcast sky · Sunset 4:31 PM</div>
+                      <div class="pl-4">November 11, 1918 · 11:00 AM — Cool autumn mist hung over Compiègne at 8°C as the Armistice took effect.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 80-Yr Proof Scrubber Sheet -->
+                <div class="proof-sheet p-6 sm:p-8 flex flex-col justify-between" [class.open]="proofOpen" role="dialog" aria-label="Montréal 80-Year Temperature Record">
+                  <div class="flex items-start justify-between gap-4">
+                    <div>
+                      <div class="text-xs font-semibold text-[#5AB4FF]">Verified Weather Archive · 1946–2026</div>
+                      <h3 class="text-xl sm:text-2xl font-medium mt-1 text-white m-0">Montréal · January 6 Temperature Record (80 Years)</h3>
+                      <p class="text-sm text-[#9BB0CE] mt-1 max-w-2xl m-0">Scrub across eight decades of real observations from ERA5 and NOAA GHCN-Daily.</p>
+                    </div>
+                    <button type="button" (click)="toggleProofSheet()" class="px-3 py-1.5 rounded-full border border-white/20 text-xs text-white cursor-pointer">Close</button>
+                  </div>
+                  <div class="my-4 flex-1 min-h-[150px] relative">
+                    <canvas #proofCanvas class="w-full h-full block"></canvas>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-white/10 text-xs">
+                    <label for="proof-year-slider" class="flex items-center gap-3 flex-1 min-w-[200px]">
+                      <span class="text-[#9BB0CE]">Year</span>
+                      <input id="proof-year-slider" type="range" min="1946" max="2026" [value]="proofYear"
+                             (input)="onProofYearChange($any($event.target).value)"
+                             class="flex-1 accent-[#5AB4FF]" />
+                    </label>
+                    <span class="text-[#F7B955] font-semibold font-instrument">{{ proofReadout }}</span>
+                  </div>
+                </div>
+
+                <!-- 4-Second Black Reset Eclipse Veil -->
+                <div class="eclipse-veil" [class.active]="inEclipse" aria-hidden="true">
+                  <div class="h-full flex flex-col items-center justify-center font-instrument text-xs tracking-[0.2em] text-white/40 uppercase text-center px-4">
+                    <span>4-SECOND BLACK RESET · #000000</span>
+                    <span class="text-[11px] text-white/25 mt-1">RESTING OLED PIXELS BETWEEN CHAPTERS</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2nd Portrait Studio Display -->
+          <div *ngIf="macDualOn" class="lg:col-span-4 cw-hardware-chamfer">
+            <div class="cw-oled-bezel h-full flex flex-col">
+              <div class="relative flex-1 min-h-[380px] bg-black rounded-[5px] overflow-hidden">
+                <canvas #portraitCanvas class="absolute inset-0 w-full h-full block" aria-label="Portrait complementary macOS screensaver"></canvas>
+                <div class="relative z-10 p-6 h-full flex flex-col justify-between pointer-events-none">
+                  <div class="flex items-center justify-between text-[11px] font-instrument text-[#7E899B]">
+                    <span>Portrait · Complementary</span>
+                    <span>CartoWeather.saver</span>
+                  </div>
+                  <div class="text-center pb-10">
+                    <div class="text-lg sm:text-2xl font-light tracking-[0.06em] text-[#E8E4DC] tabular">
+                      SEATTLE <span class="text-[#7E899B] mx-0.5">·</span> 8° <span class="text-[#7E899B] mx-0.5">·</span> <span class="text-[#B8C0CC]">07:14</span>
+                    </div>
+                  </div>
+                  <div class="text-[11px] text-[#6E7789] text-center">Complementary Chapters · Stagger · Mirror</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-sm text-[#9BB0CE] leading-relaxed max-w-3xl m-0">{{ oledNote }}</p>
+
+        <!-- Accurate 9 Surfaces & Open Data Sources -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-10 border-t border-white/10">
+          <div class="lg:col-span-6 space-y-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#5AB4FF] m-0">Available Across 9 Surfaces</p>
+            <h3 class="text-2xl font-medium tracking-[-0.025em] text-white m-0">One shared Kotlin Multiplatform weather core.</h3>
+            <dl class="divide-y divide-white/10 border-y border-white/10 text-sm m-0">
+              <div class="py-3 flex items-baseline justify-between gap-4"><dt class="text-white font-medium">Web (cartoweather.com)</dt><dd class="text-xs text-[#6EE7B7] m-0">Live · MapLibre globe &amp; /ambient</dd></div>
+              <div class="py-3 flex items-baseline justify-between gap-4"><dt class="text-white font-medium">macOS App &amp; CartoWeather.saver</dt><dd class="text-xs text-[#F7B955] m-0">Native app + multi-display screensaver</dd></div>
+              <div class="py-3 flex items-baseline justify-between gap-4"><dt class="text-white font-medium">iPhone, iPad &amp; Apple Watch</dt><dd class="text-xs text-[#9BB0CE] m-0">Native SwiftUI, Widgets &amp; complications</dd></div>
+              <div class="py-3 flex items-baseline justify-between gap-4"><dt class="text-white font-medium">Apple TV &amp; LG OLED (webOS)</dt><dd class="text-xs text-[#5AB4FF] m-0">Living-room OLED observatory</dd></div>
+              <div class="py-3 flex items-baseline justify-between gap-4"><dt class="text-white font-medium">Android &amp; Wear OS</dt><dd class="text-xs text-[#9BB0CE] m-0">Jetpack Compose &amp; Glance widget</dd></div>
+            </dl>
+          </div>
+
+          <div class="lg:col-span-6 space-y-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#F7B955] m-0">Verified Climate &amp; Forecast Data</p>
+            <h3 class="text-2xl font-medium tracking-[-0.025em] text-white m-0">Grounded in open meteorological archives.</h3>
+            <dl class="divide-y divide-white/10 border-y border-white/10 text-sm m-0">
+              <div class="py-3 flex items-baseline justify-between gap-4"><dt class="text-white font-medium">Open-Meteo</dt><dd class="text-xs text-[#9BB0CE] m-0">Live conditions &amp; hourly/10-day forecasts</dd></div>
+              <div class="py-3 flex items-baseline justify-between gap-4"><dt class="text-white font-medium">ERA5 (ECMWF / Copernicus)</dt><dd class="text-xs text-[#9BB0CE] m-0">Hourly global reanalysis back to 1940</dd></div>
+              <div class="py-3 flex items-baseline justify-between gap-4"><dt class="text-white font-medium">GHCN-Daily (NOAA)</dt><dd class="text-xs text-[#9BB0CE] m-0">Station records, normals &amp; extremes</dd></div>
+              <div class="py-3 flex items-baseline justify-between gap-4"><dt class="text-white font-medium">CARTO · OpenStreetMap · GeoNames</dt><dd class="text-xs text-[#9BB0CE] m-0">Vector tiles &amp; 153,000+ city catalog</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

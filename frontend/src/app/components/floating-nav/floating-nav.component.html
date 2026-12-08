@@ -1,14 +1,27 @@
-<div class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50">
-  <div class="backdrop-blur-xl rounded-full p-2 flex gap-1 shadow-2xl border-1"
-       [style.background-color]="'var(--bg-dock)'"
-       [style.border-color]="'var(--border-glass)'"
-       [style.box-shadow]="'var(--box-shadow-dock)'"
-  >
-    <app-nav-item
-      *ngFor="let tab of tabs"
-      [label]="tab"
-      [active]="activeTab === tab"
-      (itemClick)="onTabClick(tab)"
-    ></app-nav-item>
+<nav aria-label="Quick sections" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40">
+  <div class="floating-dock inline-flex items-center gap-1 p-1.5 rounded-full border"
+       style="background:var(--s-glass);border-color:var(--s-hairline)">
+    <a routerLink="/"
+       routerLinkActive="dock-active"
+       [routerLinkActiveOptions]="{ exact: true }"
+       #homeLink="routerLinkActive"
+       [attr.aria-current]="homeLink.isActive ? 'page' : null"
+       class="dock-pill px-5 py-2 rounded-full text-xs font-medium no-underline transition-colors">
+      Home
+    </a>
+    <a routerLink="/career"
+       routerLinkActive="dock-active"
+       #careerLink="routerLinkActive"
+       [attr.aria-current]="careerLink.isActive ? 'page' : null"
+       class="dock-pill px-5 py-2 rounded-full text-xs font-medium no-underline transition-colors">
+      Career
+    </a>
+    <a routerLink="/apps"
+       routerLinkActive="dock-active"
+       #appsLink="routerLinkActive"
+       [attr.aria-current]="appsLink.isActive ? 'page' : null"
+       class="dock-pill px-5 py-2 rounded-full text-xs font-medium no-underline transition-colors">
+      Apps
+    </a>
   </div>
-</div>
+</nav>

@@ -1,0 +1,102 @@
+<div class="max-w-[1160px] mx-auto px-6 sm:px-10 pt-14 sm:pt-20 pb-36 space-y-16">
+  <section class="max-w-3xl space-y-5">
+    <p class="text-xs font-semibold uppercase tracking-[0.14em] m-0" style="color:var(--s-accent)">Career &amp; Leadership</p>
+    <h1 class="text-4xl sm:text-6xl font-semibold tracking-[-0.04em] leading-[1.02] m-0" style="color:var(--s-ink)">
+      From power-grid software to Chrome’s AI platform.
+    </h1>
+    <p class="text-[17px] leading-[1.65] m-0" style="color:var(--s-body)">
+      A decade of building mission-critical software and scaling engineering organizations — from utility simulation and co-founding a connected-hardware startup to directing Chrome’s end-to-end AI platform at Google.
+    </p>
+  </section>
+
+  <!-- 5 Generously Spaced Career Chapters -->
+  <section class="space-y-9 sm:space-y-11">
+    <article *ngFor="let role of roles"
+             [id]="'career-role-' + role.id"
+             [class.career-role-highlight]="highlightedRoleId === role.id"
+             class="surface-card career-role-card scroll-mt-24 grid grid-cols-1 lg:grid-cols-12">
+
+      <!-- Chapter 01: Google Chrome AI Platform Lead (with Interactive Stack Blueprint) -->
+      <ng-container *ngIf="role.hasAiBlueprint; else editorialChapter">
+        <div class="lg:col-span-6 p-7 sm:p-10 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium">
+            <span style="color:var(--s-accent)">{{ role.chapter }}</span>
+            <span class="font-instrument" style="color:var(--s-meta)">{{ role.period }} · {{ role.location }}</span>
+          </div>
+
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2.5 text-base font-semibold" style="color:var(--s-ink)">
+              <app-google-mark [size]="22"></app-google-mark>
+              <span>{{ role.company }}</span>
+            </div>
+            <h2 class="text-3xl font-semibold tracking-[-0.03em] m-0" style="color:var(--s-ink)">{{ role.title }}</h2>
+            <p class="text-xs font-semibold uppercase tracking-[0.1em] m-0" style="color:var(--s-emerald)">{{ role.scopeBadge }}</p>
+          </div>
+
+          <p class="text-[15.5px] leading-relaxed m-0" style="color:var(--s-body)">{{ role.summary }}</p>
+
+          <dl class="space-y-3.5 pt-4 text-sm m-0" style="border-top:1px solid var(--s-hairline)">
+            <div *ngFor="let item of role.highlights">
+              <dt class="font-semibold" style="color:var(--s-ink)">{{ item.label }}</dt>
+              <dd class="mt-0.5 leading-relaxed m-0" style="color:var(--s-body)">{{ item.detail }}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="lg:col-span-6 border-t lg:border-t-0 lg:border-l" style="border-color:var(--s-hairline)">
+          <app-chrome-ai-blueprint></app-chrome-ai-blueprint>
+        </div>
+      </ng-container>
+
+      <!-- Chapters 02-05: Swiss Executive Editorial Monograph (Zero Stock Laptops!) -->
+      <ng-template #editorialChapter>
+        <div class="lg:col-span-4 p-7 sm:p-9 flex flex-col justify-between gap-6 border-b lg:border-b-0 lg:border-r"
+             style="background:var(--s-card-elev);border-color:var(--s-hairline)">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between text-xs font-instrument" style="color:var(--s-meta)">
+              <span>{{ role.chapter }}</span>
+              <span>{{ role.period }}</span>
+            </div>
+            <div class="inline-flex items-center gap-2.5" style="color:var(--s-ink)">
+              <app-google-mark *ngIf="role.companyMark === 'google'" [size]="22"></app-google-mark>
+              <span *ngIf="role.companyMark === 'google'" class="text-xl font-semibold tracking-tight">Google</span>
+              <span *ngIf="role.companyMark === 'appdirect'" class="text-2xl font-semibold tracking-[-0.03em]">AppDirect</span>
+              <span *ngIf="role.companyMark === 'boostmi'" class="text-2xl font-bold lowercase tracking-[-0.035em]">boostmi</span>
+              <span *ngIf="role.companyMark === 'eaton'" class="text-lg font-extrabold uppercase tracking-[0.08em]">EATON · CYME</span>
+            </div>
+            <h2 class="text-2xl font-semibold tracking-[-0.025em] m-0" style="color:var(--s-ink)">{{ role.title }}</h2>
+          </div>
+          <div class="space-y-1 text-xs">
+            <div class="font-semibold" style="color:var(--s-accent)">{{ role.scopeBadge }}</div>
+            <div style="color:var(--s-meta)">{{ role.location }}</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 p-7 sm:p-9 space-y-5">
+          <p class="text-[15.5px] leading-relaxed m-0" style="color:var(--s-body)">{{ role.summary }}</p>
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-4 text-sm m-0" style="border-top:1px solid var(--s-hairline)">
+            <div *ngFor="let item of role.highlights" class="space-y-1">
+              <dt class="font-semibold" style="color:var(--s-ink)">{{ item.label }}</dt>
+              <dd class="leading-relaxed m-0" style="color:var(--s-body)">{{ item.detail }}</dd>
+            </div>
+          </dl>
+        </div>
+      </ng-template>
+    </article>
+  </section>
+
+  <!-- Education -->
+  <section class="space-y-6">
+    <p class="text-xs font-semibold uppercase tracking-[0.14em] m-0" style="color:var(--s-accent)">Education</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div *ngFor="let edu of education" class="surface-card p-6 sm:p-7 flex items-baseline justify-between gap-4">
+        <div class="space-y-1">
+          <h3 class="text-lg font-semibold m-0" style="color:var(--s-ink)">{{ edu.institution }}</h3>
+          <p class="text-sm m-0" style="color:var(--s-body)">{{ edu.degree }}, {{ edu.major }}</p>
+          <p class="text-xs m-0" style="color:var(--s-meta)">{{ edu.location }}</p>
+        </div>
+        <span class="text-xs font-instrument shrink-0" style="color:var(--s-meta)">{{ edu.graduationYear }}</span>
+      </div>
+    </div>
+  </section>
+</div>

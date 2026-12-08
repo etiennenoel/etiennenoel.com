@@ -1,5 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { RouterTestingModule } from '@angular/router/testing';
+import { HeaderComponent } from '../header/header.component';
+import { FloatingNavComponent } from '../floating-nav/floating-nav.component';
+import { NeuralBackgroundComponent } from '../neural-background/neural-background.component';
+import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
 import { LayoutComponent } from './layout.component';
 
 describe('LayoutComponent', () => {
@@ -8,9 +12,15 @@ describe('LayoutComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LayoutComponent]
-    })
-    .compileComponents();
+      imports: [RouterTestingModule],
+      declarations: [
+        LayoutComponent,
+        HeaderComponent,
+        FloatingNavComponent,
+        NeuralBackgroundComponent,
+        ThemeToggleComponent,
+      ],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(LayoutComponent);
     component = fixture.componentInstance;

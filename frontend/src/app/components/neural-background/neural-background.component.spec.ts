@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { NeuralBackgroundComponent } from './neural-background.component';
 
 describe('NeuralBackgroundComponent', () => {
@@ -8,9 +7,8 @@ describe('NeuralBackgroundComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [NeuralBackgroundComponent]
-    })
-    .compileComponents();
+      declarations: [NeuralBackgroundComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(NeuralBackgroundComponent);
     component = fixture.componentInstance;

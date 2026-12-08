@@ -1,0 +1,197 @@
+<div class="world-webai-surface min-h-screen relative">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="border-b border-white/[0.08] sticky top-0 z-30 bg-[#121212]/90 backdrop-blur-xl">
+    <div class="max-w-[1220px] mx-auto px-6 sm:px-10 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <a routerLink="/apps" class="px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs text-[#A1A1AA] hover:text-white hover:border-white/25 no-underline">
+          ← All Apps
+        </a>
+        <span class="text-sm font-semibold tracking-tight text-[#F4F4F5]">WebAI Studio</span>
+      </div>
+
+      <a href="https://web-ai.studio" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#4F46E5] hover:bg-[#6366F1] text-white text-xs font-semibold shadow-[0_8px_24px_-6px_rgba(79,70,229,0.55)] transition-colors no-underline">
+        Open web-ai.studio ↗
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Act I: Hero + Real Live Capture -->
+    <section class="max-w-[1220px] mx-auto px-6 sm:px-10 py-14 sm:py-16 space-y-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 space-y-5">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#818CF8] m-0">
+            Free Browser Developer Studio
+          </p>
+          <h1 class="text-4xl sm:text-[52px] font-semibold tracking-[-0.035em] leading-[1.03] text-[#F4F4F5] m-0">
+            Test Chrome’s Built-In AI, right in your browser.
+          </h1>
+          <p class="text-[16px] leading-[1.65] text-[#A1A1AA] m-0">
+            WebAI Studio is a free workspace I built for web developers exploring Chrome’s on-device AI. Chat with Gemini Nano, try all 10 Built-In AI APIs with copy-ready JavaScript, run spreadsheet evals, and check consumer hardware benchmarks — with zero API keys.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="https://web-ai.studio" target="_blank" rel="noopener noreferrer"
+               class="px-6 py-3 rounded-full bg-[#4F46E5] hover:bg-[#6366F1] text-white text-sm font-semibold shadow-[0_12px_28px_-8px_rgba(79,70,229,0.55)] transition-colors no-underline">
+              Launch web-ai.studio ↗
+            </a>
+            <a href="https://ai.etiennenoel.com" target="_blank" rel="noopener noreferrer"
+               class="px-5 py-3 rounded-full bg-white/[0.04] border border-white/12 text-[#D4D4D8] hover:border-white/30 text-sm font-medium transition-colors no-underline">
+              ai.etiennenoel.com ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl overflow-hidden border border-white/12 bg-[#0E0E11] shadow-[0_34px_84px_-22px_rgba(0,0,0,0.92)]">
+            <img src="/images/redesign/webai-studio-live.jpg"
+                 alt="Live interface of web-ai.studio showing Chat, 10 Built-In AI Playgrounds, Evals, Cortex, and Decisions"
+                 width="1160" height="837" fetchpriority="high"
+                 class="w-full h-auto block" />
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs">
+        <span class="text-[#71717A]">Inside the Studio</span>
+        <span class="text-[#D4D4D8] font-medium">Chat · Translation · Writing Assistance · 10 API Playgrounds · Spreadsheet Evals · Cortex · Decisions · Chrome Extension</span>
+      </div>
+    </section>
+
+    <!-- Act II: Interactive Preview (10 API Playgrounds + Spreadsheet Evals) -->
+    <section id="webai-workbench" class="scroll-mt-20 max-w-[1220px] mx-auto px-6 sm:px-10 py-14 border-t border-white/[0.08] space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#818CF8] m-0">Interactive Preview</p>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#F4F4F5] m-0">Playgrounds &amp; batch evals</h2>
+        </div>
+        <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-[#18181C] border border-white/10 text-xs" role="group" aria-label="Studio preview view">
+          <button type="button" (click)="selectTab('playgrounds')" [attr.aria-pressed]="activeTab === 'playgrounds'"
+                  class="px-3.5 py-2 rounded-lg font-medium cursor-pointer transition-colors"
+                  [ngClass]="activeTab === 'playgrounds' ? 'bg-[#4F46E5] text-white' : 'text-[#A1A1AA] hover:text-white'">
+            Playgrounds (10 APIs)
+          </button>
+          <button type="button" (click)="selectTab('evals')" [attr.aria-pressed]="activeTab === 'evals'"
+                  class="px-3.5 py-2 rounded-lg font-medium cursor-pointer transition-colors"
+                  [ngClass]="activeTab === 'evals' ? 'bg-[#4F46E5] text-white' : 'text-[#A1A1AA] hover:text-white'">
+            Spreadsheet Evals
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab 1: 10 API Playgrounds + Copy-Ready Standard JS -->
+      <div *ngIf="activeTab === 'playgrounds'" class="webai-panel rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <aside class="lg:col-span-4 webai-sidebar p-5 border-b lg:border-b-0 lg:border-r space-y-3">
+          <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.12em] text-[#71717A] px-2">
+            <span>Playgrounds</span>
+            <span class="font-instrument">10 APIs</span>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-1 gap-1">
+            <button *ngFor="let api of apis" type="button"
+                    (click)="selectApi(api)"
+                    [attr.aria-pressed]="selectedApi.id === api.id"
+                    class="w-full text-left px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer border"
+                    [ngClass]="selectedApi.id === api.id
+                      ? 'bg-[#4F46E5]/20 text-white border-[#6366F1]/45'
+                      : 'bg-transparent text-[#A1A1AA] border-transparent hover:text-white'">
+              <span class="truncate font-medium block">{{ api.name }}</span>
+            </button>
+          </div>
+        </aside>
+
+        <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-white/[0.08]">
+              <div class="space-y-1">
+                <h3 class="text-xl font-semibold text-[#F4F4F5] m-0">{{ selectedApi.name }}</h3>
+                <p class="text-sm text-[#A1A1AA] m-0 max-w-xl">{{ selectedApi.desc }}</p>
+              </div>
+              <button type="button" (click)="toggleCode()" [attr.aria-expanded]="codeOpen"
+                      class="px-3.5 py-1.5 rounded-lg bg-[#202026] border text-xs font-medium cursor-pointer shrink-0 transition-colors"
+                      [ngClass]="codeOpen ? 'border-[#6366F1] text-[#C7D2FE]' : 'border-white/12 text-[#E4E4E7] hover:border-white/30'">
+                &lt;/&gt; Get code
+              </button>
+            </div>
+
+            <div class="rounded-xl bg-[#101014] border border-white/[0.08] p-4 space-y-1.5">
+              <div class="text-[11px] font-instrument uppercase tracking-[0.1em] text-[#71717A]">Input</div>
+              <div class="text-sm text-[#E4E4E7] leading-relaxed">{{ selectedApi.input }}</div>
+            </div>
+
+            <div class="rounded-xl bg-[#0D0D11] border border-[#4F46E5]/25 p-4 space-y-1.5">
+              <div class="text-[11px] font-instrument uppercase tracking-[0.1em] text-[#818CF8]">Example On-Device Output</div>
+              <div class="text-sm text-[#F4F4F5] leading-relaxed whitespace-pre-line">{{ selectedApi.output }}</div>
+            </div>
+
+            <div *ngIf="codeOpen" class="rounded-xl bg-[#0A0A0D] border border-white/10 p-4 space-y-2">
+              <div class="text-[11px] font-instrument text-[#71717A]">Standard Built-In AI JavaScript</div>
+              <pre class="font-instrument text-xs text-[#C7D2FE] overflow-x-auto m-0 leading-relaxed">{{ selectedApi.code }}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Spreadsheet Evals -->
+      <div *ngIf="activeTab === 'evals'" class="webai-panel rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/[0.08]">
+          <div class="space-y-1">
+            <h3 class="text-xl font-semibold text-[#F4F4F5] m-0">Batch test prompts from Google Sheets, .xlsx, or .csv</h3>
+            <p class="text-sm text-[#A1A1AA] m-0">Import a dataset and verify output quality against local Gemini Nano before shipping.</p>
+          </div>
+          <button type="button" (click)="runEvalPreview()"
+                  class="px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#6366F1] text-white text-xs font-semibold cursor-pointer">
+            Preview Eval Run ▶
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <caption class="visually-hidden">Sample spreadsheet batch evaluation test cases</caption>
+            <thead>
+              <tr class="border-b border-white/10 text-[#71717A] font-instrument uppercase tracking-wider">
+                <th scope="col" class="py-2.5 pr-4">Test Case</th>
+                <th scope="col" class="py-2.5 pr-4">API</th>
+                <th scope="col" class="py-2.5 pr-4">Expected Check</th>
+                <th scope="col" class="py-2.5 text-right">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/[0.06] text-[#E4E4E7]">
+              <tr *ngFor="let row of evalRows; let i = index">
+                <td class="py-3 pr-4 font-medium">{{ row.prompt }}</td>
+                <td class="py-3 pr-4 text-[#A1A1AA] font-instrument">{{ row.api }}</td>
+                <td class="py-3 pr-4 text-[#C7D2FE] font-instrument">{{ row.expected }}</td>
+                <td class="py-3 text-right">
+                  <span *ngIf="runningEvalIndex === i" class="px-2 py-0.5 rounded bg-[#4F46E5]/25 text-[#A5B4FC] font-instrument">Checking…</span>
+                  <span *ngIf="runningEvalIndex >= 0 && i > runningEvalIndex" class="px-2 py-0.5 rounded bg-white/5 text-[#71717A] font-instrument">Queued</span>
+                  <span *ngIf="runningEvalIndex < 0 || i < runningEvalIndex" class="px-2 py-0.5 rounded bg-[#10B981]/15 text-[#34D399] font-instrument font-semibold">PASS</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pt-4 border-t border-white/[0.08] text-xs font-instrument text-[#34D399]" aria-live="polite">
+          {{ evalSummary }}
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Strip -->
+    <section class="max-w-[1220px] mx-auto px-6 sm:px-10 py-14 pb-28 border-t border-white/[0.08] grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-6 space-y-2">
+        <div class="text-xs font-semibold uppercase tracking-[0.14em] text-[#818CF8]">Benchmarks &amp; Dashboards</div>
+        <p class="text-[15px] text-[#A1A1AA] leading-relaxed m-0">
+          Includes the Cortex reasoning suite, Decisions calibrated scoring, and consumer hardware dashboards so teams can measure local model quality and speed across real laptops before shipping.
+        </p>
+      </div>
+      <div class="lg:col-span-6 space-y-2">
+        <div class="text-xs font-semibold uppercase tracking-[0.14em] text-[#71717A]">Documentation &amp; Export</div>
+        <p class="text-[15px] text-[#A1A1AA] leading-relaxed m-0">
+          Every playground pairs live parameter tuning with copy-ready standard JavaScript, best practices, Chrome Extension support, and companion examples at
+          <a href="https://ai.etiennenoel.com" target="_blank" rel="noopener noreferrer" class="text-[#C7D2FE] hover:underline">ai.etiennenoel.com</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+</div>
