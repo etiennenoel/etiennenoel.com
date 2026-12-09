@@ -1,50 +1,116 @@
-<div class="max-w-[1160px] mx-auto px-6 sm:px-10 pt-14 sm:pt-20 pb-36 space-y-24">
-  <!-- Hero -->
-  <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
-    <div class="lg:col-span-8 space-y-6">
-      <div class="inline-flex items-center gap-2.5 text-sm font-medium" style="color:var(--s-body)">
-        <app-google-mark [size]="18"></app-google-mark>
-        <span>Chrome AI Platform Lead · Google</span>
+<div class="max-w-[1160px] mx-auto px-6 sm:px-10 pt-12 sm:pt-16 pb-36 space-y-20">
+  <!-- Hero (Option A: Browser-at-Scale Framing + Studio Portrait Identity Card) -->
+  <section class="space-y-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex flex-wrap items-center gap-2.5 text-sm font-medium" style="color:var(--s-body)">
+          <span class="inline-flex items-center gap-1.5">
+            <app-google-mark [size]="17"></app-google-mark>
+            <app-chrome-mark [size]="17"></app-chrome-mark>
+          </span>
+          <span class="font-semibold" style="color:var(--s-ink)">Etienne Noël</span>
+          <span style="color:var(--s-meta)" aria-hidden="true">·</span>
+          <span>Chrome AI Platform Lead</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-[62px] font-semibold tracking-[-0.04em] leading-[1.01] m-0" style="color:var(--s-ink)">
+          Building AI into Chrome for billions of users.
+        </h1>
+
+        <p class="text-[17px] sm:text-[18px] leading-[1.62] max-w-[54ch] m-0" style="color:var(--s-body)">
+          I’m <strong class="font-semibold" style="color:var(--s-ink)">Etienne Noël</strong>. At Google, I lead 25+ engineers shipping Chrome’s end-to-end AI platform — on-device Gemini Nano, server-side and Private Inference, WebNN, and Built-In AI Web APIs. Outside work, I build software across web, mobile, and living-room TVs.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a routerLink="/career" class="btn-primary px-6 py-3 rounded-full text-sm font-semibold no-underline">
+            View Career
+          </a>
+          <a routerLink="/apps" class="btn-secondary px-6 py-3 rounded-full text-sm font-medium no-underline">
+            Explore Apps →
+          </a>
+        </div>
       </div>
-      <h1 class="text-5xl sm:text-6xl lg:text-[72px] font-semibold tracking-[-0.042em] leading-[0.98]" style="color:var(--s-ink)">
-        Building the<br />Intelligent Web.
-      </h1>
-      <p class="text-[18px] sm:text-[19px] leading-[1.6] max-w-[54ch]" style="color:var(--s-body)">
-        I direct engineering strategy and execution for integrating AI directly into Google Chrome — leading 25+ engineers across on-device Gemini Nano, server-side and Private Inference, WebNN, and Built-In AI Web APIs. Outside Google, I build software across web, mobile, and living-room TVs.
-      </p>
-      <div class="flex flex-wrap items-center gap-3 pt-1">
-        <a routerLink="/career" class="btn-primary px-6 py-3 rounded-full text-sm font-semibold no-underline">
-          View Career
-        </a>
-        <a routerLink="/apps" class="btn-secondary px-6 py-3 rounded-full text-sm font-medium no-underline">
-          Explore Apps →
-        </a>
+
+      <!-- Studio-Lit Real Portrait Identity Card (With Title) -->
+      <div class="lg:col-span-5">
+        <div class="surface-card">
+          <div class="relative aspect-[11/10] flex items-end justify-center overflow-hidden"
+               style="background:var(--portrait-bg)">
+            <img src="/images/redesign/etienne-portrait-cutout.webp"
+                 alt="Portrait of Etienne Noël, Chrome AI Platform Lead at Google"
+                 width="800" height="720" fetchpriority="high"
+                 class="w-[88%] h-auto block relative z-10 select-none" />
+            <div class="absolute inset-x-0 bottom-0 h-20 pointer-events-none z-20"
+                 style="background:linear-gradient(to top, var(--s-card) 0%, transparent 100%)"></div>
+          </div>
+
+          <div class="px-6 py-4 space-y-3" style="border-top:1px solid var(--s-hairline)">
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-0.5">
+                <div class="text-base font-semibold tracking-tight" style="color:var(--s-ink)">Etienne Noël</div>
+                <div class="text-xs font-semibold" style="color:var(--s-accent)">Chrome AI Platform Lead</div>
+                <div class="text-xs" style="color:var(--s-meta)">Google · San Francisco · 25+ Engineers</div>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium shrink-0"
+                    style="background:var(--s-btn-sec-bg);border:1px solid var(--s-hairline);color:var(--s-ink)">
+                <app-google-mark [size]="14"></app-google-mark>
+                <app-chrome-mark [size]="14"></app-chrome-mark>
+                <span>Chrome</span>
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-2.5 text-xs" style="border-top:1px solid var(--s-hairline)">
+              <span style="color:var(--s-meta)">Independent Apps</span>
+              <div class="flex items-center gap-2">
+                <a routerLink="/apps/cartoweather" aria-label="CartoWeather showcase" class="inline-flex hover:opacity-85 transition-opacity">
+                  <app-cartoweather-pin [size]="20"></app-cartoweather-pin>
+                </a>
+                <a routerLink="/apps/lisette" aria-label="Lisette Lists showcase" class="inline-flex hover:opacity-85 transition-opacity">
+                  <app-lisette-mark [size]="20"></app-lisette-mark>
+                </a>
+                <a routerLink="/apps/web-ai-studio" aria-label="WebAI Studio showcase" class="inline-flex hover:opacity-85 transition-opacity">
+                  <img src="/images/redesign/webai-logo.webp" alt="" width="20" height="20" class="w-5 h-5 rounded-[4px] block" />
+                </a>
+                <a routerLink="/apps/noel" aria-label="Noel showcase"
+                   class="w-5 h-5 rounded-[4px] inline-flex items-center justify-center text-[10px] font-bold font-instrument no-underline hover:opacity-85 transition-opacity"
+                   style="background:#181a20;color:#e59a3d;border:1px solid rgba(229,154,61,0.45)">N</a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="lg:col-span-4">
-      <div class="surface-card p-6 space-y-4">
-        <div class="flex items-center justify-between text-xs font-medium">
-          <span style="color:var(--s-meta)">Current Role</span>
-          <span class="inline-flex items-center gap-1.5" style="color:var(--s-ink)">
-            <app-google-mark [size]="14"></app-google-mark>
-            Google
-          </span>
-        </div>
-        <dl class="space-y-3 text-sm m-0">
-          <div class="flex items-baseline justify-between gap-4 pt-3" style="border-top:1px solid var(--s-hairline)">
-            <dt style="color:var(--s-meta)">Scope</dt>
-            <dd class="font-medium text-right m-0" style="color:var(--s-ink)">Chrome AI Platform</dd>
-          </div>
-          <div class="flex items-baseline justify-between gap-4 pt-3" style="border-top:1px solid var(--s-hairline)">
-            <dt style="color:var(--s-meta)">Team</dt>
-            <dd class="font-medium text-right m-0" style="color:var(--s-ink)">25+ Engineers</dd>
-          </div>
-          <div class="flex items-baseline justify-between gap-4 pt-3" style="border-top:1px solid var(--s-hairline)">
-            <dt style="color:var(--s-meta)">Independent Apps</dt>
-            <dd class="text-right m-0" style="color:var(--s-body)">CartoWeather · Lisette · WebAI Studio · Noel</dd>
-          </div>
-        </dl>
+    <!-- Clickable Real Company Logos Bar (Anchors directly into /career roles) -->
+    <div class="pt-7 flex flex-wrap items-center justify-between gap-6" style="border-top:1px solid var(--s-hairline)">
+      <span class="text-xs font-semibold uppercase tracking-[0.14em]" style="color:var(--s-meta)">Companies Led &amp; Built At</span>
+      <div class="flex flex-wrap items-center gap-8 sm:gap-11">
+        <a [routerLink]="['/career']" fragment="career-role-chrome-ai"
+           aria-label="Google roles on Career page"
+           class="company-logo-link inline-flex items-center gap-2 no-underline"
+           style="color:var(--s-ink)">
+          <app-google-mark [size]="20"></app-google-mark>
+          <span class="text-[15px] font-semibold tracking-tight">Google</span>
+        </a>
+        <a [routerLink]="['/career']" fragment="career-role-appdirect"
+           aria-label="AppDirect role on Career page"
+           class="company-logo-link inline-flex items-center no-underline"
+           style="color:var(--s-ink)">
+          <app-appdirect-logo [height]="22"></app-appdirect-logo>
+        </a>
+        <a [routerLink]="['/career']" fragment="career-role-boostmi"
+           aria-label="Boostmi role on Career page"
+           class="company-logo-link inline-flex items-center no-underline"
+           style="color:var(--s-ink)">
+          <app-boostmi-logo [height]="21"></app-boostmi-logo>
+        </a>
+        <a [routerLink]="['/career']" fragment="career-role-eaton"
+           aria-label="Eaton CYME role on Career page"
+           class="company-logo-link inline-flex items-center gap-2 no-underline"
+           style="color:var(--s-eaton)">
+          <app-eaton-logo [height]="19"></app-eaton-logo>
+          <span class="text-xs font-semibold tracking-[0.08em]" style="color:var(--s-meta)">CYME</span>
+        </a>
       </div>
     </div>
   </section>
@@ -64,9 +130,10 @@
     <div class="surface-card grid grid-cols-1 lg:grid-cols-12">
       <div class="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between gap-7">
         <div class="space-y-4">
-          <div class="flex items-center justify-between gap-3">
-            <div class="inline-flex items-center gap-2.5 text-sm font-semibold" style="color:var(--s-ink)">
-              <app-google-mark [size]="20"></app-google-mark>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="inline-flex items-center gap-2 text-sm font-semibold" style="color:var(--s-ink)">
+              <app-google-mark [size]="19"></app-google-mark>
+              <app-chrome-mark [size]="19"></app-chrome-mark>
               <span>Google · Chrome</span>
             </div>
             <span class="text-xs font-medium" style="color:var(--s-meta)">2024 – Present · 25+ Engineers</span>
@@ -94,7 +161,7 @@
     </div>
   </section>
 
-  <!-- Apps & Labs (4 Flagship Apps) -->
+  <!-- Apps & Labs (4 Flagship Apps with Real App Icons) -->
   <section class="space-y-6">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div class="space-y-1">
@@ -121,12 +188,21 @@
                [class.object-top]="app.imageObjectTop" />
         </div>
         <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-4">
-          <div class="space-y-2">
+          <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2 text-xs font-medium">
               <span [style.color]="app.statusTone === 'emerald' ? 'var(--s-emerald)' : 'var(--s-amber)'">{{ app.statusLabel }}</span>
               <span style="color:var(--s-accent)">{{ app.ctaLabel }}</span>
             </div>
-            <h3 class="text-2xl font-semibold tracking-[-0.025em] m-0" style="color:var(--s-ink)">{{ app.name }}</h3>
+            <div class="flex items-center gap-2.5">
+              <app-cartoweather-pin *ngIf="app.id === 'cartoweather'" [size]="26"></app-cartoweather-pin>
+              <app-lisette-mark *ngIf="app.id === 'lisette'" [size]="26"></app-lisette-mark>
+              <img *ngIf="app.id === 'webai'" src="/images/redesign/webai-logo.webp" alt="" width="26" height="26" class="w-[26px] h-[26px] rounded-md shrink-0 block" />
+              <span *ngIf="app.id === 'noel'"
+                    class="w-[26px] h-[26px] rounded-md shrink-0 inline-flex items-center justify-center text-[11px] font-bold font-instrument"
+                    style="background:#151820;color:#e59a3d;border:1px solid rgba(229,154,61,0.45)"
+                    aria-hidden="true">⌘N</span>
+              <h3 class="text-2xl font-semibold tracking-[-0.025em] m-0" style="color:var(--s-ink)">{{ app.name }}</h3>
+            </div>
             <p class="text-[14.5px] leading-relaxed m-0" style="color:var(--s-body)">
               {{ app.shortDescription }}
             </p>
@@ -137,7 +213,7 @@
     </div>
   </section>
 
-  <!-- Experience Snapshot (Deep-links into Career anchors) -->
+  <!-- Experience Snapshot (Deep-links into Career anchors with Real Company Logos) -->
   <section class="space-y-6">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div class="space-y-1">
@@ -155,11 +231,16 @@
          [fragment]="'career-role-' + role.id"
          class="ledger-row px-4 sm:px-5 py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-center no-underline">
         <div class="sm:col-span-3 flex items-center gap-2.5 text-sm font-semibold" style="color:var(--s-ink)">
-          <app-google-mark *ngIf="role.companyMark === 'google'" [size]="18"></app-google-mark>
-          <span *ngIf="role.companyMark === 'google'">Google</span>
-          <span *ngIf="role.companyMark === 'appdirect'" class="tracking-[-0.02em]">AppDirect</span>
-          <span *ngIf="role.companyMark === 'boostmi'" class="font-bold lowercase tracking-[-0.03em]">boostmi</span>
-          <span *ngIf="role.companyMark === 'eaton'" class="font-extrabold uppercase tracking-[0.06em] text-xs">EATON · CYME</span>
+          <ng-container *ngIf="role.companyMark === 'google'">
+            <app-google-mark [size]="18"></app-google-mark>
+            <span>Google</span>
+          </ng-container>
+          <app-appdirect-logo *ngIf="role.companyMark === 'appdirect'" [height]="19"></app-appdirect-logo>
+          <app-boostmi-logo *ngIf="role.companyMark === 'boostmi'" [height]="19"></app-boostmi-logo>
+          <span *ngIf="role.companyMark === 'eaton'" class="inline-flex items-center gap-2" style="color:var(--s-eaton)">
+            <app-eaton-logo [height]="16"></app-eaton-logo>
+            <span class="text-xs font-semibold tracking-[0.06em]" style="color:var(--s-meta)">CYME</span>
+          </span>
         </div>
         <div class="sm:col-span-6 ledger-title text-[15px] font-medium" style="color:var(--s-ink)">
           {{ role.title }}
@@ -189,7 +270,7 @@
     <div class="surface-card p-6 sm:p-7 space-y-4">
       <p class="text-xs font-semibold uppercase tracking-[0.14em] m-0" style="color:var(--s-accent)">Open Source</p>
       <div class="space-y-3 text-sm">
-        <a href="https://pristine.etiennenoel.com" target="_blank" rel="noopener noreferrer"
+        <a href="https://github.com/magieno/pristine-ts" target="_blank" rel="noopener noreferrer"
            class="flex items-baseline justify-between gap-4 no-underline group">
           <div>
             <div class="font-semibold group-hover:underline" style="color:var(--s-ink)">Pristine-TS ↗</div>
@@ -200,9 +281,12 @@
         <a href="https://github.com/microsoft/tsyringe" target="_blank" rel="noopener noreferrer"
            class="flex items-baseline justify-between gap-4 pt-3 no-underline group"
            style="border-top:1px solid var(--s-hairline)">
-          <div>
-            <div class="font-semibold group-hover:underline" style="color:var(--s-ink)">Microsoft TSyringe ↗</div>
-            <div class="text-xs mt-0.5" style="color:var(--s-body)">Lightweight TypeScript dependency injection container</div>
+          <div class="flex items-start gap-2.5">
+            <app-microsoft-mark [size]="16" class="mt-0.5"></app-microsoft-mark>
+            <div>
+              <div class="font-semibold group-hover:underline" style="color:var(--s-ink)">Microsoft TSyringe ↗</div>
+              <div class="text-xs mt-0.5" style="color:var(--s-body)">Lightweight TypeScript dependency injection container</div>
+            </div>
           </div>
           <span class="text-xs shrink-0" style="color:var(--s-meta)">4M+ / mo</span>
         </a>
@@ -216,7 +300,7 @@
     <span>© {{ currentYear }} Etienne Noël · San Francisco</span>
     <div class="flex items-center gap-5">
       <a href="https://github.com/etiennenoel" target="_blank" rel="noopener noreferrer" class="no-underline hover:underline" style="color:var(--s-body)">GitHub</a>
-      <a href="https://www.linkedin.com/in/enoel19/" target="_blank" rel="noopener noreferrer" class="no-underline hover:underline" style="color:var(--s-body)">LinkedIn</a>
+      <a href="https://linkedin.com/in/etiennenoel" target="_blank" rel="noopener noreferrer" class="no-underline hover:underline" style="color:var(--s-body)">LinkedIn</a>
       <a href="https://x.com/etiennenoel" target="_blank" rel="noopener noreferrer" class="no-underline hover:underline" style="color:var(--s-body)">X</a>
       <a routerLink="/contact-me" class="no-underline hover:underline" style="color:var(--s-body)">Contact</a>
     </div>

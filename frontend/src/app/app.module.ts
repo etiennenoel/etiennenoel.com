@@ -20,6 +20,13 @@ import { ModalComponent } from './components/modal/modal.component';
 import { ThemeToggleComponent } from './components/theme-toggle/theme-toggle.component';
 import { NeoCodeComponent } from './components/content/neo-code/neo-code.component';
 import { GoogleMarkComponent } from './components/google-mark/google-mark.component';
+import { ChromeMarkComponent } from './components/chrome-mark/chrome-mark.component';
+import { AppdirectLogoComponent } from './components/appdirect-logo/appdirect-logo.component';
+import { BoostmiLogoComponent } from './components/boostmi-logo/boostmi-logo.component';
+import { EatonLogoComponent } from './components/eaton-logo/eaton-logo.component';
+import { LisetteMarkComponent } from './components/lisette-mark/lisette-mark.component';
+import { MicrosoftMarkComponent } from './components/microsoft-mark/microsoft-mark.component';
+import { SiteLogoComponent } from './components/site-logo/site-logo.component';
 import { CartoweatherPinComponent } from './components/cartoweather-pin/cartoweather-pin.component';
 import { ChromeAiBlueprintComponent } from './components/chrome-ai-blueprint/chrome-ai-blueprint.component';
 
@@ -61,6 +68,13 @@ import { BonneFeteAudreyComponent } from './pages/bonne-fete-audrey/bonne-fete-a
     ThemeToggleComponent,
     BonneFeteAudreyComponent,
     GoogleMarkComponent,
+    ChromeMarkComponent,
+    AppdirectLogoComponent,
+    BoostmiLogoComponent,
+    EatonLogoComponent,
+    LisetteMarkComponent,
+    MicrosoftMarkComponent,
+    SiteLogoComponent,
     CartoweatherPinComponent,
     ChromeAiBlueprintComponent,
 

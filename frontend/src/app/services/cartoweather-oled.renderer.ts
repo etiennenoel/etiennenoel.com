@@ -808,15 +808,16 @@ export class CartoweatherOledRenderer {
       [[-137, 63], [-128, 56], [-120, 49], [-113, 42], [-107, 35], [-102, 28], [-98, 21], [-95, 14]] as CoordPair[]
     ).map(([lng, lat]) => proj(lng, lat));
 
-    const bands = [
-      { width: 210 * s, color: `rgba(176,118,58,${(0.15 * g).toFixed(3)})` },
-      { width: 120 * s, color: `rgba(208,144,74,${(0.24 * g).toFixed(3)})` },
-      { width: 58 * s, color: `rgba(236,174,102,${(0.32 * g).toFixed(3)})` },
-      { width: 22 * s, color: `rgba(250,204,138,${(0.24 * g).toFixed(3)})` },
-    ];
+    const steps = 16;
     c.lineCap = 'round';
     c.lineJoin = 'round';
-    bands.forEach((b) => {
+    for (let k = 0; k < steps; k++) {
+      const f = k / (steps - 1);
+      const width = (240 - f * 222) * s;
+      const r = Math.round(168 + f * 84);
+      const gr = Math.round(108 + f * 96);
+      const b = Math.round(52 + f * 86);
+      const alpha = (0.022 + Math.pow(f, 1.35) * 0.052) * g;
       c.beginPath();
       termCoords.forEach(([x, y], i) => {
         if (i === 0) c.moveTo(x, y);
@@ -826,10 +827,10 @@ export class CartoweatherOledRenderer {
         }
       });
       c.lineTo(termCoords[termCoords.length - 1][0], termCoords[termCoords.length - 1][1]);
-      c.strokeStyle = b.color;
-      c.lineWidth = b.width;
+      c.strokeStyle = `rgba(${r},${gr},${b},${alpha.toFixed(4)})`;
+      c.lineWidth = Math.max(2, width);
       c.stroke();
-    });
+    }
 
     for (let i = 0; i < 65; i++) {
       const f = i / 65;

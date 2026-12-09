@@ -556,7 +556,7 @@ export class ContentService {
     {
       name: 'Pristine-TS',
       description: 'A lightweight, modular, and extensible framework for NodeJS.',
-      url: 'https://pristine.etiennenoel.com/',
+      url: 'https://github.com/magieno/pristine-ts',
       iconClass: 'bi bi-shield-check',
       tags: ['Open Source', 'NodeJS', 'Framework'],
       role: 'Creator',
