@@ -1,5 +1,5 @@
 export interface FlagshipAppCard {
-  id: 'cartoweather' | 'lisette' | 'webai' | 'noel';
+  id: 'cartoweather' | 'phare' | 'lisette' | 'webai' | 'noel';
   group: 'public' | 'private';
   name: string;
   route: string;

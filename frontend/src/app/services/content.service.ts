@@ -12,6 +12,9 @@ import { WebAiEvalRow } from '../models/webai-eval-row.interface';
 import { NoelStep } from '../models/noel-step.interface';
 import { AskNoelIntent } from '../models/ask-noel-intent.interface';
 import { CwNormalCity } from '../models/cw-normal-city.interface';
+import { PhareAlertRule } from '../models/phare-alert-rule.interface';
+import { PhareAlertScenario } from '../models/phare-alert-scenario.interface';
+import { PhareIncidentStep } from '../models/phare-incident-step.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -203,6 +206,32 @@ export class ContentService {
       metaLeftValue: 'Web · Apple · Android · TV',
       metaRightLabel: 'Latest Feature',
       metaRightValue: 'OLED TV & macOS .saver',
+      ctaLabel: 'Explore showcase →',
+    },
+    {
+      id: 'phare',
+      group: 'public',
+      name: 'Phare',
+      route: '/apps/phare',
+      statusLabel: 'Self-Hosted · 6 Ops Tools in 1',
+      statusTone: 'emerald',
+      categoryLabel: 'Control Center',
+      shortDescription:
+        'The self-hosted control center I built to run all my apps — watching uptime, servers, backups, email, and releases, with native iPhone and Watch alerts.',
+      fullDescription:
+        'I got tired of juggling six dashboards just to keep my apps running. Phare brings uptime checks, logs, live server health, encrypted MySQL backups, email, and releases into one self-hosted control center — with native iPhone, Apple Watch, and Android apps.',
+      imageSrc: '/images/redesign/phare-control-studio.jpg',
+      imageAlt: 'Phare Control Center displayed on a studio monitor alongside iPhone Live Activity and Apple Watch status views',
+      imageWidth: 1160,
+      imageHeight: 647,
+      imageSurfaceBg: '#040a14',
+      domainLabel: 'phare.dev',
+      externalUrl: 'https://phare.dev',
+      externalLabel: 'phare.dev ↗',
+      metaLeftLabel: 'Clients & Agent',
+      metaLeftValue: 'Web · iOS · Watch · Android · Rust',
+      metaRightLabel: 'Security Model',
+      metaRightValue: 'Zero Open Ports · Outbound HTTPS',
       ctaLabel: 'Explore showcase →',
     },
     {
@@ -518,6 +547,159 @@ export class ContentService {
     },
   ];
 
+  private readonly phareIncidentSteps: PhareIncidentStep[] = [
+    {
+      id: 'detect',
+      stepNumber: 1,
+      time: '03:14',
+      tabLabel: '1. Catch it',
+      kicker: '03:14:02 · STEP 1 OF 4',
+      title: 'Caught before anyone notices.',
+      body: 'An uptime check spots payments-api returning errors while the 5-second host agent catches a sudden CPU spike on the server. Both show up together right away.',
+      tags: [
+        { label: 'HTTP 503', tone: 'red' },
+        { label: 'CPU 94%', tone: 'amber' },
+      ],
+    },
+    {
+      id: 'trace',
+      stepNumber: 2,
+      time: '03:14',
+      tabLabel: '2. Find why',
+      kicker: '03:14:03 · STEP 2 OF 4',
+      title: 'One trail points straight to the bad deploy.',
+      body: 'Instead of digging through three dashboards, Phare follows one request from the iPhone app through payments-api and highlights v2.4.1, shipped 12 minutes ago.',
+      tags: [
+        { label: '3 connected hops', tone: 'teal' },
+        { label: 'payments-api v2.4.1', tone: 'blue' },
+      ],
+    },
+    {
+      id: 'page',
+      stepNumber: 3,
+      time: '03:14',
+      tabLabel: '3. Wake me',
+      kicker: '03:14:04 · STEP 3 OF 4',
+      title: 'On my Lock Screen. Quiet for everything else.',
+      body: 'Real outages light up a live card on my iPhone Lock Screen, Apple Watch, and Android phone. Staging noise stays silent so I actually trust the alert.',
+      tags: [
+        { label: 'iPhone Live Activity', tone: 'violet' },
+        { label: 'Apple Watch', tone: 'amber' },
+      ],
+    },
+    {
+      id: 'recover',
+      stepNumber: 4,
+      time: '03:16',
+      tabLabel: '4. Auto-clear',
+      kicker: '03:16:16 · STEP 4 OF 4',
+      title: 'When it recovers, it cleans up after itself.',
+      body: 'Two minutes later, the server is healthy again. Phare replaces the red alert with a green confirmation and dismisses the Lock Screen card on its own.',
+      tags: [
+        { label: 'Back online in 2m 14s', tone: 'green' },
+        { label: 'Auto-clears in 15m', tone: 'neutral' },
+      ],
+    },
+  ];
+
+  private readonly phareAlertRules: PhareAlertRule[] = [
+    {
+      priority: 1,
+      name: 'Staging went quiet',
+      condition: 'monitor:staging-*:silent',
+      actionLabel: 'Stay silent',
+      actionTone: 'teal',
+      sources: ['PUSH_MONITOR'],
+      pattern: 'monitor:staging-*:silent',
+      minSeverity: 'INFO',
+      channels: [],
+      continueMatching: false,
+    },
+    {
+      priority: 2,
+      name: 'Critical production outage',
+      condition: 'Production checks · Critical',
+      actionLabel: 'Wake phone & watch',
+      actionTone: 'red',
+      sources: ['HEALTH_CHECK', 'PUSH_MONITOR'],
+      pattern: '**',
+      minSeverity: 'CRITICAL',
+      channels: ['iPhone Live Activity', 'Apple Watch', 'Android'],
+      continueMatching: false,
+    },
+    {
+      priority: 3,
+      name: 'Backups & email health',
+      condition: 'MySQL backups or SES alerts',
+      actionLabel: 'Post to Ops chat',
+      actionTone: 'amber',
+      sources: ['MYSQL_BACKUP', 'EMAIL_REPUTATION'],
+      pattern: '**',
+      minSeverity: 'WARNING',
+      channels: ['Telegram #ops'],
+      continueMatching: false,
+    },
+    {
+      priority: 4,
+      name: 'Everything else',
+      condition: 'Lower-priority warnings',
+      actionLabel: 'Calm summary',
+      actionTone: 'green',
+      sources: [],
+      pattern: '**',
+      minSeverity: 'INFO',
+      channels: ['Browser Push', 'Email'],
+      continueMatching: false,
+    },
+  ];
+
+  private readonly phareAlertScenarios: PhareAlertScenario[] = [
+    {
+      id: 'prod-outage',
+      label: 'Production is down',
+      source: 'HEALTH_CHECK',
+      conditionKey: 'health:api.cartoweather.com:down',
+      severity: 'CRITICAL',
+      serviceLabel: 'api.cartoweather.com',
+      statusCode: 'DOWN · 503',
+      summary: 'Lights up a live card on my iPhone Lock Screen, Apple Watch, and Android phone immediately.',
+      recoverySummary: 'Back online. Phare turns the card green and clears it on its own 15 minutes later.',
+    },
+    {
+      id: 'staging-silent',
+      label: 'Staging went quiet',
+      source: 'PUSH_MONITOR',
+      conditionKey: 'monitor:staging-worker:silent',
+      severity: 'CRITICAL',
+      serviceLabel: 'staging-worker',
+      statusCode: 'MUTED',
+      summary: 'Caught by Rule #1 first. Logged quietly inside Phare — screen stays dark, zero wakeups.',
+      recoverySummary: 'Staging came back on its own. Because it was muted, my phone never buzzed once.',
+    },
+    {
+      id: 'mysql-backup',
+      label: 'MySQL backup failed',
+      source: 'MYSQL_BACKUP',
+      conditionKey: 'mysql:primary:failed',
+      severity: 'ERROR',
+      serviceLabel: 'mysql-primary backup',
+      statusCode: 'BACKUP ERR',
+      summary: 'Skips the phone wake-up rules and sends a clean alert straight to Telegram #ops.',
+      recoverySummary: 'Encrypted backup retry finished cleanly and resolved the thread in Telegram #ops.',
+    },
+    {
+      id: 'api-warning',
+      label: 'Queue backed up',
+      source: 'API',
+      conditionKey: 'billing:webhook-backlog',
+      severity: 'WARNING',
+      serviceLabel: 'billing queue',
+      statusCode: 'SLOW',
+      summary: 'Too minor to wake anyone up. Lands calmly in Browser Push and Team Email for morning review.',
+      recoverySummary: 'Queue drained back to normal and cleared itself automatically.',
+    },
+  ];
+
   private readonly projects: Project[] = [
     {
       name: 'Built-In AI Web APIs',
@@ -552,6 +734,20 @@ export class ContentService {
       stat: 'Live',
       challenge: 'Developers need an instant way to test on-device browser AI without setup overhead.',
       solution: 'Built a free browser studio with 10 API playgrounds, copy-ready JS snippets, and spreadsheet evals.',
+    },
+    {
+      name: 'Phare',
+      description:
+        'Self-hosted control center for logs, 5-second Rust host telemetry, encrypted MySQL backups, transactional email, and multi-platform release artifacts.',
+      url: 'https://phare.dev',
+      iconClass: 'bi bi-broadcast',
+      tags: ['Cloud Ops', 'Rust', 'SwiftUI', 'Kotlin', 'Pristine-TS'],
+      role: 'Creator',
+      stat: 'Self-Hosted',
+      challenge:
+        'Running web, mobile, and TV apps meant stitching together six separate tools for uptime, logs, host metrics, backups, email, and releases.',
+      solution:
+        'Built one self-hosted control center with a 5-second Rust telemetry agent, zero-disk AES-256-GCM MySQL backup workers, and native iOS, Watch, and Android apps with Live Activities.',
     },
     {
       name: 'Pristine-TS',
@@ -647,6 +843,18 @@ export class ContentService {
 
   getCwNormalCities(): CwNormalCity[] {
     return this.cwNormalCities;
+  }
+
+  getPhareIncidentSteps(): PhareIncidentStep[] {
+    return this.phareIncidentSteps;
+  }
+
+  getPhareAlertRules(): PhareAlertRule[] {
+    return this.phareAlertRules;
+  }
+
+  getPhareAlertScenarios(): PhareAlertScenario[] {
+    return this.phareAlertScenarios;
   }
 
   getHomePageContent(): HomePageContent {

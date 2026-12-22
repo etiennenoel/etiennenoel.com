@@ -27,10 +27,12 @@ describe('AppsComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should render all 4 flagship apps with primary showcase buttons and 3 open-source labs', () => {
+  it('should render all 5 flagship apps with primary showcase buttons and 3 open-source labs', () => {
     const el: HTMLElement = fixture.nativeElement;
-    expect(el.querySelectorAll('a.btn-primary').length).toBe(4);
+    expect(el.querySelectorAll('a.btn-primary').length).toBe(5);
     expect(el.querySelector('app-cartoweather-pin')).toBeTruthy();
+    expect(el.querySelector('img[src="/images/redesign/phare-logo.webp"]')).toBeTruthy();
+    expect(el.querySelector('a[href="https://phare.dev"]')).toBeTruthy();
     expect(el.querySelector('app-lisette-mark')).toBeTruthy();
     expect(el.querySelector('app-microsoft-mark')).toBeTruthy();
     expect(el.querySelector('a[href="https://ai.etiennenoel.com"]')).toBeTruthy();
