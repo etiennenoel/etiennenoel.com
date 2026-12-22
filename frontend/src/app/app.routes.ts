@@ -5,6 +5,7 @@ import { HomeComponent } from './pages/home/home.component';
 import { CareerComponent } from './pages/career/career.component';
 import { AppsComponent } from './pages/apps/apps.component';
 import { CartoweatherPageComponent } from './pages/apps/cartoweather/cartoweather-page.component';
+import { PharePageComponent } from './pages/apps/phare/phare-page.component';
 import { LisettePageComponent } from './pages/apps/lisette/lisette-page.component';
 import { WebAiStudioPageComponent } from './pages/apps/web-ai-studio/web-ai-studio-page.component';
 import { NoelPageComponent } from './pages/apps/noel/noel-page.component';
@@ -24,6 +25,11 @@ export const routes: Routes = [
     path: 'apps/cartoweather',
     component: CartoweatherPageComponent,
     title: 'CartoWeather — Etienne Noël',
+  },
+  {
+    path: 'apps/phare',
+    component: PharePageComponent,
+    title: 'Phare — Etienne Noël',
   },
   {
     path: 'apps/lisette',

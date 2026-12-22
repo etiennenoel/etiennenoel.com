@@ -18,7 +18,7 @@
         </h1>
 
         <p class="text-[17px] sm:text-[18px] leading-[1.62] max-w-[54ch] m-0" style="color:var(--s-body)">
-          I’m <strong class="font-semibold" style="color:var(--s-ink)">Etienne Noël</strong>. At Google, I lead 25+ engineers shipping Chrome’s end-to-end AI platform — on-device Gemini Nano, server-side and Private Inference, WebNN, and Built-In AI Web APIs. Outside work, I build software across web, mobile, and living-room TVs.
+          I’m <strong class="font-semibold" style="color:var(--s-ink)">Etienne Noël</strong>. At Google, I lead 25+ engineers shipping Chrome’s end-to-end AI platform — on-device Gemini Nano, server-side and Private Inference, WebNN, and Built-In AI Web APIs. Outside work, I build software across cloud infrastructure, web, mobile, and living-room TVs.
         </p>
 
         <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -64,6 +64,9 @@
               <div class="flex items-center gap-2">
                 <a routerLink="/apps/cartoweather" aria-label="CartoWeather showcase" class="inline-flex hover:opacity-85 transition-opacity">
                   <app-cartoweather-pin [size]="20"></app-cartoweather-pin>
+                </a>
+                <a routerLink="/apps/phare" aria-label="Phare showcase" class="inline-flex hover:opacity-85 transition-opacity">
+                  <img src="/images/redesign/phare-logo.webp" alt="" width="20" height="20" class="w-5 h-5 rounded-[4px] block" />
                 </a>
                 <a routerLink="/apps/lisette" aria-label="Lisette Lists showcase" class="inline-flex hover:opacity-85 transition-opacity">
                   <app-lisette-mark [size]="20"></app-lisette-mark>
@@ -161,7 +164,7 @@
     </div>
   </section>
 
-  <!-- Apps & Labs (4 Flagship Apps with Real App Icons) -->
+  <!-- Apps & Labs (5 Flagship Apps with Real App Icons) -->
   <section class="space-y-6">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div class="space-y-1">
@@ -174,10 +177,12 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <a *ngFor="let app of flagshipApps"
+      <a *ngFor="let app of flagshipApps; let isLast = last; let count = count"
          [routerLink]="app.route"
-         class="group surface-card flex flex-col no-underline">
-        <div class="aspect-[16/10] overflow-hidden"
+         class="group surface-card no-underline"
+         [ngClass]="isLast && count % 2 === 1 ? 'md:col-span-2 grid grid-cols-1 md:grid-cols-12' : 'flex flex-col'">
+        <div class="overflow-hidden"
+             [ngClass]="isLast && count % 2 === 1 ? 'md:col-span-7 aspect-[16/10] md:aspect-auto md:min-h-[300px]' : 'aspect-[16/10]'"
              [style.background]="app.imageSurfaceBg || 'var(--s-media-bg)'">
           <img [src]="app.imageSrc"
                [alt]="app.imageAlt"
@@ -187,7 +192,8 @@
                class="art-media w-full h-full object-cover"
                [class.object-top]="app.imageObjectTop" />
         </div>
-        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-4">
+        <div class="p-6 sm:p-7 flex flex-col justify-between gap-4"
+             [ngClass]="isLast && count % 2 === 1 ? 'md:col-span-5' : 'flex-1'">
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2 text-xs font-medium">
               <span [style.color]="app.statusTone === 'emerald' ? 'var(--s-emerald)' : 'var(--s-amber)'">{{ app.statusLabel }}</span>
@@ -195,6 +201,7 @@
             </div>
             <div class="flex items-center gap-2.5">
               <app-cartoweather-pin *ngIf="app.id === 'cartoweather'" [size]="26"></app-cartoweather-pin>
+              <img *ngIf="app.id === 'phare'" src="/images/redesign/phare-logo.webp" alt="" width="26" height="26" class="w-[26px] h-[26px] rounded-md shrink-0 block" />
               <app-lisette-mark *ngIf="app.id === 'lisette'" [size]="26"></app-lisette-mark>
               <img *ngIf="app.id === 'webai'" src="/images/redesign/webai-logo.webp" alt="" width="26" height="26" class="w-[26px] h-[26px] rounded-md shrink-0 block" />
               <span *ngIf="app.id === 'noel'"

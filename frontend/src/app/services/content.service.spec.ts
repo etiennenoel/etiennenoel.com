@@ -50,4 +50,15 @@ describe('ContentService', () => {
       expect(city.todayHigh).toBeLessThanOrEqual(city.recHot);
     }
   });
+
+  it('should expose Phare flagship app and complete interactive showcase datasets', () => {
+    const phare = service.getFlagshipApps().find((app) => app.id === 'phare');
+    expect(phare).toBeTruthy();
+    expect(phare?.route).toBe('/apps/phare');
+    expect(phare?.externalUrl).toBe('https://phare.dev');
+
+    expect(service.getPhareIncidentSteps().length).toBe(4);
+    expect(service.getPhareAlertRules().length).toBe(4);
+    expect(service.getPhareAlertScenarios().length).toBe(4);
+  });
 });

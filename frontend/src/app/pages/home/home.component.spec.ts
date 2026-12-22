@@ -37,16 +37,19 @@ describe('HomeComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create and render all 4 flagship apps and 5 career roles', () => {
+  it('should create and render all 5 flagship apps and 5 career roles', () => {
     expect(component).toBeTruthy();
-    expect(component.flagshipApps.length).toBe(4);
+    expect(component.flagshipApps.length).toBe(5);
     expect(component.careerRoles.length).toBe(5);
+    expect(component.flagshipApps.some((app) => app.id === 'phare')).toBeTrue();
   });
 
-  it('should display Etienne portrait, title in identity card, and real company logos', () => {
+  it('should display Etienne portrait, title in identity card, Phare icon, and real company logos', () => {
     const el: HTMLElement = fixture.nativeElement;
     const portrait = el.querySelector<HTMLImageElement>('img[src="/images/redesign/etienne-portrait-cutout.webp"]');
     expect(portrait).toBeTruthy();
+    expect(el.querySelector('img[src="/images/redesign/phare-logo.webp"]')).toBeTruthy();
+    expect(el.querySelector('a[href="/apps/phare"]')).toBeTruthy();
     expect(el.textContent).toContain('Etienne Noël');
     expect(el.textContent).toContain('Chrome AI Platform Lead');
     expect(el.querySelector('app-appdirect-logo')).toBeTruthy();

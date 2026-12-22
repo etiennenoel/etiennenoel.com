@@ -1,0 +1,527 @@
+<div class="world-phare-surface min-h-screen relative">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Sticky Top Brand Header -->
+  <header class="border-b border-slate-400/15 sticky top-0 z-30 bg-[#040A14]/85 backdrop-blur-xl">
+    <div class="max-w-[1220px] mx-auto px-6 sm:px-10 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <a routerLink="/apps"
+           class="px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-slate-400/20 text-xs text-[#C4D3E8] hover:text-white hover:border-[#FBBF24]/50 no-underline">
+          ← All Apps
+        </a>
+        <div class="inline-flex items-center gap-2.5">
+          <span class="phare-brand-mark inline-flex items-center justify-center w-8 h-8 rounded-[10px] p-0.5 shrink-0">
+            <img src="/images/redesign/phare-logo.webp" alt="" width="26" height="26" class="w-[26px] h-[26px] rounded-[7px] block" />
+          </span>
+          <span class="text-base font-bold tracking-[-0.03em] text-[#F4F8FF]">Phare</span>
+          <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.05em] bg-[#FBBF24]/15 border border-[#FBBF24]/30 text-[#FCD34D]">
+            Self-Hosted
+          </span>
+        </div>
+      </div>
+
+      <a href="https://phare.dev" target="_blank" rel="noopener noreferrer"
+         class="phare-btn-beacon inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold no-underline">
+        <span class="w-2 h-2 rounded-full bg-[#071222]/75 live-pip" aria-hidden="true"></span>
+        Open phare.dev ↗
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Act I: Clean Studio Hero -->
+    <section class="phare-hero-atmosphere border-b border-slate-400/15">
+      <div class="max-w-[1220px] mx-auto px-6 sm:px-10 py-14 sm:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5 space-y-5">
+            <p class="font-instrument text-xs font-semibold uppercase tracking-[0.12em] text-[#FCD34D] m-0">
+              Self-Hosted Control Center
+            </p>
+
+            <h1 class="text-4xl sm:text-[54px] font-bold tracking-[-0.04em] leading-[1.03] text-[#F4F8FF] m-0">
+              Production breaks in the dark.<br />Turn on the <span class="phare-beacon-highlight">beacon</span>.
+            </h1>
+
+            <p class="text-[16px] leading-[1.65] text-[#C4D3E8] max-w-[44ch] m-0">
+              I built Phare so I could stop juggling six separate tools just to keep my apps running. One quiet control center watches everything and only wakes me when it matters.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="https://phare.dev" target="_blank" rel="noopener noreferrer"
+                 class="phare-btn-beacon px-6 py-3 rounded-full text-sm font-semibold no-underline">
+                Open phare.dev ↗
+              </a>
+              <button type="button" (click)="scrollToWalkthrough()"
+                      class="px-5 py-3 rounded-full bg-[#081224] border border-slate-400/30 text-[#F4F8FF] hover:border-[#22D3EE]/55 text-sm font-medium transition-colors cursor-pointer">
+                See a 3:14 AM outage ↓
+              </button>
+            </div>
+
+            <dl class="grid grid-cols-3 gap-4 pt-5 border-t border-slate-400/15 text-xs m-0">
+              <div>
+                <dt class="text-[#8BA1BF]">Apps</dt>
+                <dd class="text-sm font-semibold text-[#F4F8FF] mt-0.5 m-0">Web · iOS · Android</dd>
+              </div>
+              <div>
+                <dt class="text-[#8BA1BF]">Host Pulse</dt>
+                <dd class="text-sm font-semibold text-[#22D3EE] mt-0.5 m-0">Every 5 seconds</dd>
+              </div>
+              <div>
+                <dt class="text-[#8BA1BF]">Open Ports</dt>
+                <dd class="text-sm font-semibold text-[#4ADE80] mt-0.5 m-0">Zero</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="rounded-2xl overflow-hidden border border-slate-400/20 shadow-[0_34px_88px_-22px_rgba(0,0,0,0.92)] bg-[#040A14]">
+              <img src="/images/redesign/phare-control-studio.jpg"
+                   alt="Phare Control Center displayed on a studio monitor alongside iPhone Live Activity and Apple Watch status views"
+                   width="1160" height="647" fetchpriority="high"
+                   class="w-full h-auto block" />
+            </div>
+            <p class="text-xs text-[#8BA1BF] text-right m-0">
+              Web Control Center · iPhone &amp; Apple Watch · Android · Rust Host Agent
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Act II: Visual 4-Step Story — A 3:14 AM Outage -->
+    <section id="phare-incident-walkthrough" class="scroll-mt-20 max-w-[1220px] mx-auto px-6 sm:px-10 py-16 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-1.5 max-w-2xl">
+          <p class="font-instrument text-xs font-semibold uppercase tracking-[0.1em] text-[#22D3EE] m-0">
+            <span class="text-[#FCD34D]">01 //</span> AT 3:14 AM
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#F4F8FF] m-0">
+            From broken server to calm recovery in two minutes.
+          </h2>
+        </div>
+        <button type="button" (click)="playIncidentWalkthrough()"
+                class="px-4 py-2 rounded-full bg-[#FBBF24]/15 border border-[#FBBF24]/45 text-[#FCD34D] hover:bg-[#FBBF24]/25 text-xs font-semibold cursor-pointer">
+          {{ incidentPlayLabel }}
+        </button>
+      </div>
+
+      <!-- Accessible 4-Step Selector -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5"
+           role="tablist"
+           focusgroup="tablist nomemory"
+           aria-label="Follow a 3:14 AM outage in Phare">
+        <button *ngFor="let step of incidentSteps; let i = index"
+                #incidentTabBtn
+                type="button"
+                role="tab"
+                [id]="'story-tab-' + step.id"
+                [attr.aria-selected]="activeIncidentStep === step.id"
+                [attr.tabindex]="activeIncidentStep === step.id ? 0 : -1"
+                [attr.focusgroupstart]="activeIncidentStep === step.id ? '' : null"
+                (click)="selectIncidentStep(step.id)"
+                (keydown)="onIncidentTabKeydown($event, i)"
+                class="phare-story-tab rounded-xl p-3.5 text-left cursor-pointer transition-colors">
+          <div class="text-[11px] font-instrument uppercase tracking-wider text-[#FCD34D]">{{ step.time }} AM</div>
+          <div class="text-sm font-semibold mt-0.5">{{ step.tabLabel }}</div>
+        </button>
+      </div>
+
+      <!-- Visual Hardware Stage (hidden="until-found" on panel, padding on inner child) -->
+      <div class="phare-panel rounded-2xl overflow-hidden border border-slate-400/20">
+        <div *ngFor="let step of incidentSteps"
+             role="tabpanel"
+             [attr.aria-labelledby]="'story-tab-' + step.id"
+             [attr.hidden]="activeIncidentStep === step.id ? null : 'until-found'"
+             (beforematch)="selectIncidentStep(step.id)">
+          <div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <!-- Left: Clean Visual Hardware / Graphic Mockup -->
+            <div class="lg:col-span-6 flex items-center justify-center">
+              <!-- Step 1 Visual: Clean Monitor Screen -->
+              <div *ngIf="step.id === 'detect'" class="w-full max-w-[440px] rounded-2xl bg-[#071122] border border-slate-400/20 overflow-hidden shadow-2xl">
+                <div class="px-4 py-3 bg-[#0C1A31] border-b border-slate-400/15 flex items-center justify-between gap-3 text-xs">
+                  <span class="font-instrument text-[#8BA1BF] truncate">acme-prod · Live Monitor</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F87171]/15 text-[#FCA5A5] font-semibold shrink-0 whitespace-nowrap">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#F87171] live-pip" aria-hidden="true"></span>
+                    Alert
+                  </span>
+                </div>
+                <div class="p-5 space-y-4">
+                  <div class="rounded-xl bg-[#0B172B] border border-[#F87171]/35 p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-3 text-xs">
+                      <span class="font-semibold text-[#F4F8FF] truncate">payments-api</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-[#F87171]/20 text-[#FCA5A5] font-instrument font-semibold shrink-0 whitespace-nowrap">503 Error</span>
+                    </div>
+                    <div class="flex items-center gap-[3px]" aria-hidden="true">
+                      <span *ngFor="let bar of uptimeBars; let idx = index"
+                            class="flex-1 h-6 rounded-[3px]"
+                            [ngClass]="idx >= 22 ? 'bg-[#F87171]' : 'bg-[#22C55E]/85'"></span>
+                    </div>
+                  </div>
+
+                  <div class="rounded-xl bg-[#0B172B] border border-[#FBBF24]/30 p-4 space-y-2 text-xs">
+                    <div class="flex items-center justify-between gap-3">
+                      <span class="font-semibold text-[#F4F8FF] truncate">prod-node-02 · CPU</span>
+                      <span class="font-instrument font-semibold text-[#FCD34D] shrink-0 whitespace-nowrap">94%</span>
+                    </div>
+                    <div class="h-2.5 rounded-full bg-[#060E1C] overflow-hidden">
+                      <div class="h-full rounded-full bg-[#FBBF24]" style="width:94%"></div>
+                    </div>
+                  </div>
+
+                  <button type="button" (click)="selectIncidentStep('trace')"
+                          class="w-full py-2.5 rounded-xl bg-[#FBBF24] hover:bg-[#FCD34D] text-[#071222] text-xs font-semibold cursor-pointer">
+                    Next: Find what broke →
+                  </button>
+                </div>
+              </div>
+
+              <!-- Step 2 Visual: Clean 3-Bar Request Waterfall -->
+              <div *ngIf="step.id === 'trace'" class="w-full max-w-[440px] rounded-2xl bg-[#071122] border border-slate-400/20 overflow-hidden shadow-2xl">
+                <div class="px-4 py-3 bg-[#0C1A31] border-b border-slate-400/15 flex items-center justify-between gap-3 text-xs">
+                  <span class="font-instrument text-[#8BA1BF]">Request Trail</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#F87171]/15 text-[#FCA5A5] font-instrument font-semibold shrink-0 whitespace-nowrap">812ms</span>
+                </div>
+                <div class="p-5 space-y-4 text-xs">
+                  <div class="space-y-3">
+                    <div class="grid grid-cols-[118px_1fr_54px] items-center gap-3">
+                      <span class="font-medium text-[#C4D3E8] truncate">iPhone app</span>
+                      <div class="h-5 rounded-md bg-[#0E1F3A] relative overflow-hidden">
+                        <span class="absolute top-1 bottom-1 left-0 right-0 rounded bg-[#60A5FA]"></span>
+                      </div>
+                      <span class="font-instrument text-[#8BA1BF] text-right whitespace-nowrap">812ms</span>
+                    </div>
+                    <div class="grid grid-cols-[118px_1fr_54px] items-center gap-3">
+                      <span class="font-semibold text-[#FCA5A5] truncate">payments-api</span>
+                      <div class="h-5 rounded-md bg-[#0E1F3A] relative overflow-hidden">
+                        <span class="absolute top-1 bottom-1 rounded bg-[#F87171]" style="left:8%;width:84%"></span>
+                      </div>
+                      <span class="font-instrument text-[#FCA5A5] text-right whitespace-nowrap">698ms</span>
+                    </div>
+                    <div class="grid grid-cols-[118px_1fr_54px] items-center gap-3">
+                      <span class="font-medium text-[#C4D3E8] truncate">billing-worker</span>
+                      <div class="h-5 rounded-md bg-[#0E1F3A] relative overflow-hidden">
+                        <span class="absolute top-1 bottom-1 rounded bg-[#FBBF24]" style="left:32%;width:54%"></span>
+                      </div>
+                      <span class="font-instrument text-[#8BA1BF] text-right whitespace-nowrap">471ms</span>
+                    </div>
+                  </div>
+
+                  <div class="rounded-xl bg-[#F87171]/10 border border-[#F87171]/35 px-4 py-3 flex items-center justify-between gap-3">
+                    <span class="text-[#FCA5A5] font-semibold truncate">Deploy v2.4.1 · 12 min ago</span>
+                    <span class="px-2 py-0.5 rounded bg-[#0C1A31] text-[#F4F8FF] font-instrument shrink-0 whitespace-nowrap">Culprit</span>
+                  </div>
+
+                  <button type="button" (click)="selectIncidentStep('page')"
+                          class="w-full py-2.5 rounded-xl bg-[#FBBF24] hover:bg-[#FCD34D] text-[#071222] text-xs font-semibold cursor-pointer">
+                    Next: Wake my phone →
+                  </button>
+                </div>
+              </div>
+
+              <!-- Step 3 Visual: Titanium iPhone Lock Screen (Outage Alert) -->
+              <div *ngIf="step.id === 'page'" class="w-full max-w-[330px] rounded-[36px] p-2.5 bg-gradient-to-b from-[#3A4356] to-[#171E2C] border border-white/15 shadow-[0_28px_64px_rgba(0,0,0,0.85)]">
+                <div class="rounded-[28px] bg-[#040A14] border border-white/10 p-5 space-y-5">
+                  <div class="mx-auto w-32 rounded-full bg-black border border-white/10 px-3 py-1.5 flex items-center justify-between text-[11px]">
+                    <span class="w-2 h-2 rounded-full bg-[#F87171] live-pip" aria-hidden="true"></span>
+                    <span class="font-instrument text-[#FCA5A5]">00:42</span>
+                  </div>
+
+                  <div class="text-center py-2">
+                    <div class="text-5xl font-semibold tracking-tight text-[#F4F8FF] leading-none">3:14</div>
+                    <div class="text-xs text-[#8BA1BF] mt-1">Lock Screen · Live Activity</div>
+                  </div>
+
+                  <div class="rounded-2xl p-4 border border-[#F87171]/45 space-y-3 text-xs"
+                       style="background:linear-gradient(135deg, rgba(239,68,68,0.18), rgba(8,18,36,0.96))">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="inline-flex items-center gap-2 font-semibold text-[#F4F8FF] min-w-0">
+                        <img src="/images/redesign/phare-logo.webp" alt="" width="18" height="18" class="w-[18px] h-[18px] rounded shrink-0 block" />
+                        <span class="truncate">payments-api</span>
+                      </span>
+                      <span class="px-2 py-0.5 rounded-full bg-[#F87171]/20 text-[#FCA5A5] font-instrument font-semibold shrink-0 whitespace-nowrap">DOWN</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                      <span class="py-1.5 rounded-lg bg-white/10 text-center text-[#F4F8FF] font-medium">Acknowledge</span>
+                      <span class="py-1.5 rounded-lg bg-white/[0.06] text-center text-[#C4D3E8] font-medium">Snooze 15m</span>
+                    </div>
+                  </div>
+
+                  <button type="button" (click)="selectIncidentStep('recover')"
+                          class="w-full py-2.5 rounded-xl bg-[#FBBF24] hover:bg-[#FCD34D] text-[#071222] text-xs font-semibold cursor-pointer">
+                    Next: Watch it recover →
+                  </button>
+                </div>
+              </div>
+
+              <!-- Step 4 Visual: Titanium iPhone Lock Screen (Green Recovery) -->
+              <div *ngIf="step.id === 'recover'" class="w-full max-w-[330px] rounded-[36px] p-2.5 bg-gradient-to-b from-[#3A4356] to-[#171E2C] border border-white/15 shadow-[0_28px_64px_rgba(0,0,0,0.85)]">
+                <div class="rounded-[28px] bg-[#040A14] border border-white/10 p-5 space-y-5">
+                  <div class="mx-auto w-32 rounded-full bg-black border border-white/10 px-3 py-1.5 flex items-center justify-between text-[11px]">
+                    <span class="w-2 h-2 rounded-full bg-[#4ADE80]" aria-hidden="true"></span>
+                    <span class="font-instrument text-[#86EFAC]">200 OK</span>
+                  </div>
+
+                  <div class="text-center py-2">
+                    <div class="text-5xl font-semibold tracking-tight text-[#F4F8FF] leading-none">3:16</div>
+                    <div class="text-xs text-[#8BA1BF] mt-1">Auto-Resolved</div>
+                  </div>
+
+                  <div class="rounded-2xl p-4 border border-[#4ADE80]/45 space-y-2 text-xs"
+                       style="background:linear-gradient(135deg, rgba(34,197,94,0.16), rgba(8,18,36,0.96))">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="inline-flex items-center gap-2 font-semibold text-[#F4F8FF] min-w-0">
+                        <img src="/images/redesign/phare-logo.webp" alt="" width="18" height="18" class="w-[18px] h-[18px] rounded shrink-0 block" />
+                        <span class="truncate">payments-api</span>
+                      </span>
+                      <span class="px-2 py-0.5 rounded-full bg-[#4ADE80]/20 text-[#86EFAC] font-instrument font-semibold shrink-0 whitespace-nowrap">UP</span>
+                    </div>
+                    <p class="text-[#C4D3E8] m-0">Recovered in 2m 14s · Clears itself in 15m.</p>
+                  </div>
+
+                  <button type="button" (click)="selectIncidentStep('detect')"
+                          class="w-full py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-[#F4F8FF] text-xs font-semibold cursor-pointer">
+                    Replay from 3:14 AM ↺
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Short Human Story Copy -->
+            <div class="lg:col-span-6 space-y-4">
+              <p class="font-instrument text-xs font-semibold uppercase tracking-[0.1em] text-[#22D3EE] m-0">
+                {{ step.kicker }}
+              </p>
+              <h3 class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#F4F8FF] leading-[1.1] m-0">
+                {{ step.title }}
+              </h3>
+              <p class="text-[16px] leading-[1.7] text-[#C4D3E8] max-w-[48ch] m-0">
+                {{ step.body }}
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span *ngFor="let tag of step.tags"
+                      class="px-3 py-1 rounded-full text-xs font-semibold"
+                      [ngClass]="{
+                        'bg-[#F87171]/15 text-[#FCA5A5]': tag.tone === 'red',
+                        'bg-[#FBBF24]/15 text-[#FCD34D]': tag.tone === 'amber',
+                        'bg-[#22D3EE]/15 text-[#22D3EE]': tag.tone === 'teal',
+                        'bg-[#60A5FA]/15 text-[#93C5FD]': tag.tone === 'blue',
+                        'bg-[#C4B5FD]/15 text-[#C4B5FD]': tag.tone === 'violet',
+                        'bg-[#4ADE80]/15 text-[#4ADE80]': tag.tone === 'green',
+                        'bg-[#0E1F3A] border border-slate-400/20 text-[#C4D3E8]': tag.tone === 'neutral'
+                      }">
+                  {{ tag.label }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Act III: 3-Photo Studio Gallery ("One calm hub instead of six dashboards") -->
+    <section class="border-y border-slate-400/15 bg-[#060E1D]/80 py-16">
+      <div class="max-w-[1220px] mx-auto px-6 sm:px-10 space-y-8">
+        <div class="max-w-2xl space-y-2">
+          <p class="font-instrument text-xs font-semibold uppercase tracking-[0.1em] text-[#22D3EE] m-0">
+            <span class="text-[#FCD34D]">02 //</span> WHY I BUILT IT
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#F4F8FF] m-0">
+            One calm hub instead of six dashboards.
+          </h2>
+          <p class="text-[15.5px] leading-relaxed text-[#C4D3E8] m-0">
+            I built Phare so my servers, phones, backups, email, and app releases all live in one self-hosted place.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <figure class="m-0 rounded-2xl overflow-hidden border border-slate-400/15 bg-[#081224] flex flex-col">
+            <div class="aspect-[16/10] overflow-hidden bg-[#040A14]">
+              <img src="/images/redesign/phare-mobile-oncall.jpg"
+                   alt="Titanium iPhone showing Phare Lock Screen Live Activity beside Apple Watch Ultra with beacon status ring"
+                   width="1160" height="652" loading="lazy"
+                   class="w-full h-full object-cover" />
+            </div>
+            <figcaption class="p-5 space-y-1.5">
+              <h3 class="text-base font-bold text-[#F4F8FF] m-0">Native iPhone, Watch &amp; Android</h3>
+              <p class="text-sm text-[#C4D3E8] leading-relaxed m-0">
+                Real SwiftUI and Jetpack Compose apps with Lock Screen Live Activities — never wrapped browser tabs.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="m-0 rounded-2xl overflow-hidden border border-slate-400/15 bg-[#081224] flex flex-col">
+            <div class="aspect-[16/10] overflow-hidden bg-[#040A14]">
+              <img src="/images/redesign/phare-host-telemetry.jpg"
+                   alt="Mac Studio and display showing 5-second live CPU, RAM, and GPU telemetry rings"
+                   width="1160" height="652" loading="lazy"
+                   class="w-full h-full object-cover" />
+            </div>
+            <figcaption class="p-5 space-y-1.5">
+              <h3 class="text-base font-bold text-[#F4F8FF] m-0">5-Second Rust Host Agent</h3>
+              <p class="text-sm text-[#C4D3E8] leading-relaxed m-0">
+                A tiny Rust daemon watches CPU, memory, GPU, disks, and USB battery backup with zero open ports.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="m-0 rounded-2xl overflow-hidden border border-slate-400/15 bg-[#081224] flex flex-col">
+            <div class="aspect-[16/10] overflow-hidden bg-[#040A14]">
+              <img src="/images/redesign/phare-backups-releases.jpg"
+                   alt="MacBook Pro displaying encrypted cloud database backup streaming and multi-platform release builds"
+                   width="1160" height="652" loading="lazy"
+                   class="w-full h-full object-cover" />
+            </div>
+            <figcaption class="p-5 space-y-1.5">
+              <h3 class="text-base font-bold text-[#F4F8FF] m-0">Backups, Email &amp; Releases</h3>
+              <p class="text-sm text-[#C4D3E8] leading-relaxed m-0">
+                Streams encrypted MySQL backups straight to S3, guards transactional email delivery, and tracks every app build.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Act IV: One Human Interactive Demo — Who Gets Woken Up at 3 AM? -->
+    <section class="max-w-[1220px] mx-auto px-6 sm:px-10 py-16 space-y-8">
+      <div class="max-w-2xl space-y-2">
+        <p class="font-instrument text-xs font-semibold uppercase tracking-[0.1em] text-[#22D3EE] m-0">
+          <span class="text-[#FCD34D]">03 //</span> TRY THE ALERT ROUTER
+        </p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#F4F8FF] m-0">
+          Wake me for real outages. Stay quiet for everything else.
+        </h2>
+        <p class="text-[15.5px] leading-relaxed text-[#C4D3E8] m-0">
+          Pick an event to see whether Phare lights up my phone, posts to Ops chat, or logs it silently.
+        </p>
+      </div>
+
+      <div class="phare-panel rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Left: 4 Event Pills + 4 Clean Rules -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Choose a sample alert event">
+            <button *ngFor="let scenario of alertScenarios" type="button"
+                    (click)="selectScenario(scenario)"
+                    [attr.aria-pressed]="selectedScenario.id === scenario.id"
+                    class="px-4 py-2 rounded-full text-xs font-semibold cursor-pointer border transition-colors"
+                    [ngClass]="selectedScenario.id === scenario.id
+                      ? 'bg-[#FBBF24] border-[#FBBF24] text-[#071222]'
+                      : 'bg-[#081224] border-slate-400/25 text-[#C4D3E8] hover:text-white'">
+              {{ scenario.label }}
+            </button>
+          </div>
+
+          <div class="space-y-2.5">
+            <div *ngFor="let rule of alertRules"
+                 class="rounded-xl px-4 py-3.5 border transition-all"
+                 [attr.data-match]="getRuleState(rule.priority)"
+                 [ngClass]="{
+                   'bg-[#FBBF24]/15 border-[#FBBF24]': getRuleState(rule.priority) === 'matched',
+                   'bg-[#22D3EE]/15 border-[#22D3EE]': getRuleState(rule.priority) === 'muted',
+                   'bg-[#0A162B]/70 border-slate-400/15 opacity-50': getRuleState(rule.priority) === 'skipped'
+                 }">
+              <div class="flex items-center justify-between gap-3 text-xs">
+                <span class="font-semibold text-[#F4F8FF] truncate">#{{ rule.priority }} · {{ rule.name }}</span>
+                <span class="px-2.5 py-0.5 rounded-full font-semibold text-[11px] shrink-0 whitespace-nowrap"
+                      [ngClass]="{
+                        'bg-[#22D3EE]/15 text-[#22D3EE]': rule.actionTone === 'teal',
+                        'bg-[#F87171]/15 text-[#FCA5A5]': rule.actionTone === 'red',
+                        'bg-[#FBBF24]/15 text-[#FCD34D]': rule.actionTone === 'amber',
+                        'bg-[#4ADE80]/15 text-[#4ADE80]': rule.actionTone === 'green'
+                      }">
+                  {{ rule.actionLabel }}
+                </span>
+              </div>
+              <div *ngIf="getRuleState(rule.priority) !== 'skipped'"
+                   class="mt-2 pt-2 border-t border-slate-400/20 flex items-center justify-between gap-3 text-xs text-[#C4D3E8]">
+                <span class="truncate">{{ rule.channels.length ? rule.channels.join(' · ') : 'Logged quietly · Zero wakeups' }}</span>
+                <span class="font-instrument text-[11px] font-semibold shrink-0 whitespace-nowrap"
+                      [ngClass]="getRuleState(rule.priority) === 'muted' ? 'text-[#22D3EE]' : 'text-[#FCD34D]'">
+                  {{ getRuleState(rule.priority) === 'muted' ? 'MUTED' : 'MATCHED' }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Reacting Titanium iPhone Preview -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="w-full max-w-[330px] rounded-[36px] p-2.5 bg-gradient-to-b from-[#3A4356] to-[#171E2C] border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
+            <div class="rounded-[28px] bg-[#040A14] border border-white/10 p-5 space-y-5">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-instrument text-[#8BA1BF]">3:14 AM</span>
+                <span class="px-2.5 py-0.5 rounded-full font-instrument text-[11px] font-semibold shrink-0 whitespace-nowrap"
+                      [ngClass]="isScenarioMuted
+                        ? 'bg-[#22D3EE]/15 text-[#22D3EE]'
+                        : (incidentResolved ? 'bg-[#4ADE80]/15 text-[#4ADE80]' : 'bg-[#F87171]/15 text-[#FCA5A5]')">
+                  {{ isScenarioMuted ? 'SILENT' : (incidentResolved ? 'RECOVERED' : selectedScenario.statusCode) }}
+                </span>
+              </div>
+
+              <div class="rounded-2xl p-4 border space-y-2.5 text-xs"
+                   aria-live="polite"
+                   [ngClass]="isScenarioMuted
+                     ? 'bg-[#22D3EE]/[0.08] border-[#22D3EE]/35'
+                     : (incidentResolved ? 'bg-[#4ADE80]/[0.09] border-[#4ADE80]/40' : 'bg-[#F87171]/[0.09] border-[#F87171]/40')">
+                <div class="flex items-center gap-2 font-semibold text-[#F4F8FF]">
+                  <img src="/images/redesign/phare-logo.webp" alt="" width="18" height="18" class="w-[18px] h-[18px] rounded shrink-0 block" />
+                  <span class="truncate">{{ selectedScenario.serviceLabel }}</span>
+                </div>
+                <p class="text-[#C4D3E8] leading-relaxed m-0">
+                  {{ incidentResolved ? selectedScenario.recoverySummary : selectedScenario.summary }}
+                </p>
+              </div>
+
+              <button type="button" (click)="toggleIncidentResolved()"
+                      class="w-full py-2.5 rounded-xl text-xs font-semibold cursor-pointer transition-colors"
+                      [ngClass]="incidentResolved
+                        ? 'bg-[#F87171]/20 border border-[#F87171]/45 text-[#FCA5A5]'
+                        : 'bg-[#4ADE80]/20 border border-[#4ADE80]/45 text-[#4ADE80]'">
+                {{ incidentResolved ? 'Trigger Alert Again' : 'Simulate Recovery ✓' }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Act V: Lighthouse Manifesto + Clean Closing Strip -->
+    <section class="max-w-[1220px] mx-auto px-6 sm:px-10 py-8">
+      <div class="phare-manifesto-band rounded-2xl p-7 sm:p-10 grid grid-cols-1 md:grid-cols-[auto_1fr] gap-7 items-center">
+        <div class="phare-manifesto-beacon w-20 h-20 rounded-2xl flex items-center justify-center p-3 shrink-0" aria-hidden="true">
+          <img src="/images/redesign/phare-logo.webp" alt="" width="56" height="56" class="w-14 h-14 rounded-xl block" />
+        </div>
+        <div class="space-y-2">
+          <p class="font-instrument text-xs font-semibold uppercase tracking-[0.1em] text-[#22D3EE] m-0">
+            <span class="text-[#FCD34D]">04 //</span> WHY I CALLED IT PHARE
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#F4F8FF] m-0">
+            A lighthouse stays silent until you need its beam.
+          </h2>
+          <p class="text-[15.5px] leading-[1.65] text-[#C4D3E8] m-0 max-w-3xl">
+            <em>Phare</em> is French for lighthouse. Good ops software works the same way: quiet in the background, unmistakable when something drifts into trouble, and dark again the moment it recovers.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Strip -->
+    <section class="max-w-[1220px] mx-auto px-6 sm:px-10 py-14 pb-28 border-t border-slate-400/15 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-6 space-y-2">
+        <div class="font-instrument text-xs font-semibold uppercase tracking-[0.1em] text-[#22D3EE]">Built From Scratch</div>
+        <p class="text-[15px] text-[#C4D3E8] leading-relaxed m-0">
+          Runs on my open-source <strong class="text-[#F4F8FF]">Pristine-TS</strong> backend and <strong class="text-[#F4F8FF]">TSyringe</strong>, with MySQL, Angular, a native Rust host agent, SwiftUI, and Jetpack Compose.
+        </p>
+      </div>
+      <div class="lg:col-span-6 space-y-2">
+        <div class="font-instrument text-xs font-semibold uppercase tracking-[0.1em] text-[#FCD34D]">Powering Every App on This Site</div>
+        <p class="text-[15px] text-[#F4F8FF] font-medium m-0">
+          CartoWeather · Lisette Lists · WebAI Studio · Noel · Phare Control Center
+        </p>
+        <p class="text-xs text-[#8BA1BF] m-0">
+          Live uptime checks, 5-second server monitoring, encrypted backups, email, and app releases every day.
+        </p>
+      </div>
+    </section>
+  </main>
+</div>

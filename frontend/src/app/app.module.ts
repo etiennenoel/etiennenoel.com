@@ -34,6 +34,7 @@ import { HomeComponent } from './pages/home/home.component';
 import { CareerComponent } from './pages/career/career.component';
 import { AppsComponent } from './pages/apps/apps.component';
 import { CartoweatherPageComponent } from './pages/apps/cartoweather/cartoweather-page.component';
+import { PharePageComponent } from './pages/apps/phare/phare-page.component';
 import { LisettePageComponent } from './pages/apps/lisette/lisette-page.component';
 import { WebAiStudioPageComponent } from './pages/apps/web-ai-studio/web-ai-studio-page.component';
 import { NoelPageComponent } from './pages/apps/noel/noel-page.component';
@@ -83,6 +84,7 @@ import { BonneFeteAudreyComponent } from './pages/bonne-fete-audrey/bonne-fete-a
     CareerComponent,
     AppsComponent,
     CartoweatherPageComponent,
+    PharePageComponent,
     LisettePageComponent,
     WebAiStudioPageComponent,
     NoelPageComponent,
